@@ -73,7 +73,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="page page-center bg-light min-vh-100 d-flex align-items-center justify-content-center py-5">
+    <main className="page page-center bg-light min-vh-100 d-flex align-items-center justify-content-center py-5">
       <div className="container container-tight py-4" style={{ maxWidth: "440px" }}>
         {/* Brand Header */}
         <div className="text-center mb-4">
@@ -97,24 +97,25 @@ export default function LoginPage() {
             </p>
 
             <form onSubmit={handleSubmit} autoComplete="on">
-              {/* Email Input */}
+              {/* Email / Username Input */}
               <div className="mb-3">
-                <label className="form-label fw-semibold text-dark">
-                  Alamat Email <span className="text-danger">*</span>
+                <label htmlFor="login-email" className="form-label fw-semibold text-dark">
+                  Alamat Email atau Username <span className="text-danger">*</span>
                 </label>
                 <div className="input-group input-group-flat">
                   <span className="input-group-text ps-3">
                     <IconMail size={18} className="text-muted" />
                   </span>
                   <input
-                    type="email"
+                    id="login-email"
+                    type="text"
                     name="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="form-control"
-                    placeholder="nama@email.com"
-                    autoComplete="email"
+                    placeholder="nama@email.com atau superadmin"
+                    autoComplete="username"
                   />
                 </div>
               </div>
@@ -122,7 +123,7 @@ export default function LoginPage() {
               {/* Password Input */}
               <div className="mb-3">
                 <div className="d-flex justify-content-between align-items-center mb-1">
-                  <label className="form-label fw-semibold text-dark m-0">
+                  <label htmlFor="login-password" className="form-label fw-semibold text-dark m-0">
                     Kata Sandi <span className="text-danger">*</span>
                   </label>
                 </div>
@@ -131,6 +132,7 @@ export default function LoginPage() {
                     <IconLock size={18} className="text-muted" />
                   </span>
                   <input
+                    id="login-password"
                     type={showPassword ? "text" : "password"}
                     name="password"
                     required
@@ -145,6 +147,7 @@ export default function LoginPage() {
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       className="btn btn-link link-secondary p-0 text-muted"
+                      aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
                       title={showPassword ? "Sembunyikan password" : "Tampilkan password"}
                     >
                       {showPassword ? <IconEyeOff size={18} /> : <IconEye size={18} />}
@@ -196,6 +199,6 @@ export default function LoginPage() {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

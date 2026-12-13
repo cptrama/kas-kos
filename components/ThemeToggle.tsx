@@ -49,13 +49,18 @@ export default function ThemeToggle() {
     <button
       onClick={toggleTheme}
       className="btn btn-icon btn-ghost-secondary rounded-circle"
+      style={
+        theme === "dark"
+          ? { backgroundColor: "rgba(255, 212, 59, 0.14)", borderColor: "rgba(255, 212, 59, 0.25)" }
+          : undefined
+      }
       title={theme === "light" ? "Aktifkan Mode Gelap (Dark Mode)" : "Aktifkan Mode Terang (Light Mode)"}
       aria-label="Toggle theme"
     >
       {theme === "light" ? (
         <IconMoon size={19} className="text-secondary" />
       ) : (
-        <IconSun size={19} className="text-warning" />
+        <IconSun size={19} style={{ color: "#ffd43b" }} />
       )}
     </button>
   );

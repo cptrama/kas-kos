@@ -1,6 +1,6 @@
 import { getCurrentUserProfile } from "@/app/actions/auth";
 import Link from "next/link";
-import { IconUser } from "@tabler/icons-react";
+import { IconUser, IconShieldCheck } from "@tabler/icons-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import BrandLogo from "@/components/BrandLogo";
 import LogoutButton from "@/components/dashboard/LogoutButton";
@@ -11,6 +11,7 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const profile = await getCurrentUserProfile();
+  const isSuperAdmin = profile?.role === "super_admin";
 
   return (
     <div className="page bg-light min-vh-100">
@@ -19,7 +20,18 @@ export default async function DashboardLayout({
         <div className="container-xl">
           <BrandLogo href="/dashboard" size={42} />
 
-          <div className="navbar-nav flex-row order-md-last align-items-center gap-3">
+          <div className="navbar-nav flex-row order-md-last align-items-center gap-2 gap-md-3">
+            {isSuperAdmin && (
+              <Link
+                href="/admin"
+                className="btn btn-outline-teal btn-sm d-flex align-items-center gap-1"
+                title="Buka Panel Super Admin"
+              >
+                <IconShieldCheck size={16} />
+                <span className="d-none d-sm-inline">Super Admin</span>
+              </Link>
+            )}
+
             <ThemeToggle />
 
             <div className="d-flex align-items-center gap-2">

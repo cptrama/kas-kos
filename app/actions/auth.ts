@@ -73,16 +73,22 @@ export async function signUpAction(formData: FormData): Promise<AuthResponse> {
  * Server Action: Masuk Akun (Login)
  */
 export async function signInAction(formData: FormData): Promise<AuthResponse> {
-  const email = formData.get("email")?.toString().trim();
+  const rawIdentifier = formData.get("email")?.toString().trim();
   const password = formData.get("password")?.toString();
 
-  if (!email || !password) {
-    return { success: false, error: "Email dan kata sandi wajib diisi." };
+  if (!rawIdentifier || !password) {
+    return { success: false, error: "Email atau username dan kata sandi wajib diisi." };
   }
+
+  // Izinkan login menggunakan username 'superadmin' tanpa harus mengetik domain email lengkap
+  const email =
+    rawIdentifier.toLowerCase() === "superadmin"
+      ? "superadmin@kaskos.id"
+      : rawIdentifier;
 
   const supabase = await createClient();
 
-  const { error } = await supabase.auth.signInWithPassword({
+  const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
   });
@@ -91,13 +97,26 @@ export async function signInAction(formData: FormData): Promise<AuthResponse> {
     return {
       success: false,
       error: error.message === "Invalid login credentials"
-        ? "Email atau kata sandi tidak cocok."
+        ? "Email/username atau kata sandi tidak cocok."
         : error.message,
     };
   }
 
+  let destination = "/dashboard";
+  if (data.user) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", data.user.id)
+      .single();
+
+    if (profile?.role === "super_admin") {
+      destination = "/admin";
+    }
+  }
+
   revalidatePath("/", "layout");
-  return { success: true, redirect: "/dashboard" };
+  return { success: true, redirect: destination };
 }
 
 /**

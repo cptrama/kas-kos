@@ -58,8 +58,8 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Route protection: arahkan ke login jika mencoba buka dashboard tanpa login
-  if (!user && request.nextUrl.pathname.startsWith("/dashboard")) {
+  // Route protection: arahkan ke login jika mencoba buka dashboard atau admin tanpa login
+  if (!user && (request.nextUrl.pathname.startsWith("/dashboard") || request.nextUrl.pathname.startsWith("/admin"))) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
