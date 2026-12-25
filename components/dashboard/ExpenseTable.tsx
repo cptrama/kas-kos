@@ -289,8 +289,8 @@ export default function ExpenseTable({
           </div>
         ) : (
           <>
-            {/* Tampilan Desktop/Tablet (>= md): Tabel Operasional */}
-            <div className="d-none d-md-block table-responsive">
+            {/* Tampilan Desktop (>= lg): Tabel Operasional */}
+            <div className="d-none d-lg-block table-responsive">
               <table className="table table-vcenter table-hover m-0">
                 <thead>
                   <tr>
@@ -427,8 +427,8 @@ export default function ExpenseTable({
               </table>
             </div>
 
-            {/* Tampilan Mobile (< md): Card Reflow tanpa scroll horizontal */}
-            <div className="d-md-none p-3 d-flex flex-column gap-3">
+            {/* Tampilan Mobile & Tablet (< lg): Card Reflow tanpa scroll horizontal */}
+            <div className="d-lg-none p-3 d-flex flex-column gap-3">
               {filteredExpenses.map((exp) => {
                 const cat = getCategoryInfo(exp.category);
                 const overall = getExpenseOverallStatus(exp);

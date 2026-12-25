@@ -486,7 +486,7 @@ export default function SuperAdminWorkspace({
               ) : (
                 <>
                   {/* Desktop Table */}
-                  <div className="d-none d-md-block table-responsive" style={{ maxHeight: "460px" }}>
+                  <div className="d-none d-lg-block table-responsive" style={{ maxHeight: "460px" }}>
                     <table className="table table-vcenter table-hover card-table admin-table m-0">
                       <thead>
                         <tr>
@@ -536,8 +536,8 @@ export default function SuperAdminWorkspace({
                     </table>
                   </div>
 
-                  {/* Mobile Card Reflow */}
-                  <div className="d-md-none p-3 d-flex flex-column gap-2">
+                  {/* Mobile & Tablet Card Reflow */}
+                  <div className="d-lg-none p-3 d-flex flex-column gap-2">
                     {paginatedGroups.map((g) => (
                       <div key={g.id} className="kk-surface p-3 d-flex flex-column gap-2">
                         <div className="d-flex justify-content-between align-items-start gap-2">
@@ -701,7 +701,7 @@ export default function SuperAdminWorkspace({
               ) : (
                 <>
                   {/* Desktop Table */}
-                  <div className="d-none d-md-block table-responsive" style={{ maxHeight: "460px" }}>
+                  <div className="d-none d-lg-block table-responsive" style={{ maxHeight: "460px" }}>
                     <table className="table table-vcenter table-hover card-table admin-table m-0">
                       <thead>
                         <tr>
@@ -796,8 +796,8 @@ export default function SuperAdminWorkspace({
                     </table>
                   </div>
 
-                  {/* Mobile Card Reflow */}
-                  <div className="d-md-none p-3 d-flex flex-column gap-2">
+                  {/* Mobile & Tablet Card Reflow */}
+                  <div className="d-lg-none p-3 d-flex flex-column gap-2">
                     {paginatedUsers.map((u) => {
                       const isSelf = u.id === currentUserId;
                       const nextRole = u.role === "super_admin" ? "user" : "super_admin";
