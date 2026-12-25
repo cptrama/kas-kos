@@ -64,7 +64,7 @@ export default function PublicHeader() {
         {mobileOpen && (
           <div
             id="kk-public-mobile-nav"
-            className="d-md-none border-top px-3 py-3"
+            className="d-md-none border-top px-3 py-3 kk-panel-reveal"
             style={{ backgroundColor: "var(--kk-bg-subtle)" }}
           >
             <nav aria-label="Navigasi Mobile" className="container-xl px-0 d-flex flex-column gap-1">

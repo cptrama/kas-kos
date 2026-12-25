@@ -88,6 +88,7 @@ export default function GlobalToast() {
           }}
         >
           <div
+            className="kk-top-loading-runner"
             style={{
               position: "absolute",
               top: 0,
@@ -103,6 +104,7 @@ export default function GlobalToast() {
       {/* Floating Toast Notification */}
       {toast && (
         <div
+          className="kk-toast-alert"
           style={{
             position: "fixed",
             top: "24px",
@@ -162,6 +164,7 @@ export default function GlobalToast() {
           </div>
           {/* Bar durasi mundur 4.5 detik */}
           <div
+            className="kk-toast-progress"
             style={{
               height: "4px",
               backgroundColor: "rgba(255, 255, 255, 0.4)",
@@ -203,6 +206,13 @@ export default function GlobalToast() {
           100% {
             left: 100%;
             width: 35%;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .kk-toast-alert,
+          .kk-toast-progress,
+          .kk-top-loading-runner {
+            animation: none !important;
           }
         }
       `}</style>

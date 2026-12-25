@@ -73,7 +73,7 @@ export function ModalShell({
 
   return (
     <div
-      className="modal modal-blur fade show d-block"
+      className="modal modal-blur fade show d-block kk-modal-backdrop"
       style={{ backgroundColor: "rgba(9, 14, 26, 0.58)", zIndex: 1055 }}
       role="dialog"
       aria-modal="true"
@@ -84,7 +84,7 @@ export function ModalShell({
         }
       }}
     >
-      <div className={`modal-dialog modal-dialog-centered ${SIZE_CLASSES[size]}`.trim()}>
+      <div className={`modal-dialog modal-dialog-centered kk-modal-dialog ${SIZE_CLASSES[size]}`.trim()}>
         <div className="modal-content shadow-lg border-0 overflow-hidden" style={{ borderRadius: "var(--kk-radius-xl)" }}>
           {statusAccent && <div className={`modal-status ${ACCENT_CLASSES[statusAccent]}`} />}
 

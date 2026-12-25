@@ -822,6 +822,84 @@ a:focus-visible {
   font-weight: 700;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Modal & Panel State Transitions (Hanya saat terjadi perubahan state) */
+@keyframes kkModalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes kkModalDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kkPanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kk-modal-backdrop {
+  animation: kkModalBackdropIn 160ms ease-out;
+}
+
+.kk-modal-dialog {
+  animation: kkModalDialogIn 220ms var(--kk-ease-out);
+}
+
+.kk-panel-reveal {
+  animation: kkPanelReveal 180ms var(--kk-ease-out);
+}
+
+.kk-progress-animated {
+  transition: width 360ms var(--kk-ease-out);
+}
+
+/* FAQ Accordion Disclosure */
+.kk-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.kk-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.kk-faq-chevron {
+  transition: transform 160ms ease-out;
+}
+
+.kk-faq-item[open] .kk-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.kk-faq-item[open] .kk-faq-answer {
+  animation: kkPanelReveal 180ms var(--kk-ease-out);
+}
+
 /* Skeleton Loader */
 @keyframes kaskosSkeleton {
   0% {
@@ -839,12 +917,21 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   .btn,
   .kk-btn,
   .kk-nav-link,
   .kk-surface-interactive,
+  .kk-progress-animated,
+  .kk-faq-chevron,
   .admin-nav-btn,
-  .kaskos-skeleton {
+  .kaskos-skeleton,
+  .kk-modal-backdrop,
+  .kk-modal-dialog,
+  .kk-panel-reveal,
+  .kk-faq-item[open] .kk-faq-answer {
     transition: none !important;
     animation: none !important;
   }

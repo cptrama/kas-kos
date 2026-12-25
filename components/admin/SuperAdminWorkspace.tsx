@@ -390,7 +390,7 @@ export default function SuperAdminWorkspace({
                   </div>
                   <div className="progress progress-sm mt-2">
                     <div
-                      className="progress-bar bg-teal"
+                      className="progress-bar bg-teal kk-progress-animated"
                       style={{ width: `${metrics.collectionRatePercent}%` }}
                       role="progressbar"
                       aria-valuenow={metrics.collectionRatePercent}

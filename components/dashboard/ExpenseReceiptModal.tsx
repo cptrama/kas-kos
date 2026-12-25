@@ -258,7 +258,7 @@ export default function ExpenseReceiptModal({
           )}
 
           {showUploadForm && (
-            <form onSubmit={handleUploadReceipt} className="kk-surface p-3 mt-3">
+            <form onSubmit={handleUploadReceipt} className="kk-surface p-3 mt-3 kk-panel-reveal">
               <div className="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
                 <h3 className="h5 fw-bold m-0 text-teal d-flex align-items-center gap-1">
                   <IconUpload size={17} />

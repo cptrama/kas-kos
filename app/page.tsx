@@ -17,6 +17,7 @@ import {
   IconCheck,
   IconX,
   IconUsers,
+  IconChevronDown,
 } from "@tabler/icons-react";
 
 const WORKFLOW_STEPS = [
@@ -315,9 +316,12 @@ export default function HomePage() {
 
             <div className="d-flex flex-column gap-3">
               {FAQ_ITEMS.map((item) => (
-                <details key={item.q} className="kk-surface p-3 p-sm-4">
-                  <summary className="fw-bold text-dark cursor-pointer">{item.q}</summary>
-                  <p className="text-secondary small mt-2 mb-0" style={{ lineHeight: 1.65 }}>
+                <details key={item.q} className="kk-surface kk-faq-item p-3 p-sm-4">
+                  <summary className="fw-bold text-dark d-flex align-items-center justify-content-between gap-2">
+                    <span>{item.q}</span>
+                    <IconChevronDown size={18} className="text-secondary flex-shrink-0 kk-faq-chevron" />
+                  </summary>
+                  <p className="text-secondary small mt-2 mb-0 kk-faq-answer" style={{ lineHeight: 1.65 }}>
                     {item.a}
                   </p>
                 </details>

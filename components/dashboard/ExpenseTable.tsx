@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { ExpenseWithItems, deleteExpenseAction } from "@/app/actions/expense";
 import { formatRupiah, formatDateIndo } from "@/lib/utils";
-import { showToast } from "@/components/ui/ToastNotification";
+import { showToast, showLoading } from "@/components/ui/ToastNotification";
 import { SurfaceCard } from "@/components/ui/SurfaceCard";
 import { StatusBadge, type StatusTone } from "@/components/ui/StatusBadge";
 import { ActionButton } from "@/components/ui/ActionButton";
@@ -125,9 +125,11 @@ export default function ExpenseTable({
   async function confirmDeleteExpense() {
     if (!expenseToDelete) return;
     setDeletingId(expenseToDelete.id);
+    showLoading(true);
     const formData = new FormData();
     formData.append("expense_id", expenseToDelete.id);
     const res = await deleteExpenseAction(formData);
+    showLoading(false);
     setDeletingId(null);
     const targetTitle = expenseToDelete.title;
     setExpenseToDelete(null);
@@ -355,7 +357,7 @@ export default function ExpenseTable({
                           <div className="d-flex align-items-center gap-2">
                             <div className="progress progress-xs flex-grow-1">
                               <div
-                                className={`progress-bar ${progressPct === 100 ? "bg-green" : "bg-teal"}`}
+                                className={`progress-bar kk-progress-animated ${progressPct === 100 ? "bg-green" : "bg-teal"}`}
                                 style={{ width: `${progressPct}%` }}
                               />
                             </div>
@@ -472,7 +474,7 @@ export default function ExpenseTable({
                     <div className="d-flex align-items-center gap-2">
                       <div className="progress progress-xs flex-grow-1">
                         <div
-                          className={`progress-bar ${progressPct === 100 ? "bg-green" : "bg-teal"}`}
+                          className={`progress-bar kk-progress-animated ${progressPct === 100 ? "bg-green" : "bg-teal"}`}
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>
@@ -528,7 +530,7 @@ export default function ExpenseTable({
 
         {/* Panel Rincian Breakdown per Anggota */}
         {expandedExpense && (
-          <div className="p-3 p-md-4 border-top kk-surface-subtle rounded-0 border-start-0 border-end-0 border-bottom-0">
+          <div className="p-3 p-md-4 border-top kk-surface-subtle rounded-0 border-start-0 border-end-0 border-bottom-0 kk-panel-reveal">
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
               <h3 className="h4 fw-bold m-0 text-dark">
                 Rincian Pelunasan: <span className="text-teal">{expandedExpense.title}</span>

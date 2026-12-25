@@ -125,7 +125,7 @@ export default function AppShell({
         {mobileMenuOpen && (
           <div
             id="kk-mobile-drawer"
-            className="d-md-none border-top px-3 py-3"
+            className="d-md-none border-top px-3 py-3 kk-panel-reveal"
             style={{ backgroundColor: "var(--kk-bg-subtle)" }}
           >
             <div className="container-xl px-0 d-flex flex-column gap-2">

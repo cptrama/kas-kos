@@ -230,7 +230,7 @@ export default function PaymentProofModal({
           </div>
 
           {showRejectInput && (
-            <div className="mt-3 p-3 kk-surface border-danger-subtle">
+            <div className="mt-3 p-3 kk-surface border-danger-subtle kk-panel-reveal">
               <FormField id="reject-reason-input" label="Alasan Penolakan Bukti" className="mb-2">
                 <input
                   id="reject-reason-input"
