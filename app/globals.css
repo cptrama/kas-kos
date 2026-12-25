@@ -396,9 +396,11 @@ body.bg-light {
   border-radius: var(--kk-radius-md);
 }
 
-/* Navigation Link Style */
+/* Navigation Link & Filter Tab Style */
 .kk-nav-link {
   color: var(--kk-text-secondary);
+  background-color: transparent;
+  border: 1px solid transparent;
   text-decoration: none;
   font-size: var(--kk-text-sm);
   font-weight: 500;
@@ -408,17 +410,22 @@ body.bg-light {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  transition: color var(--kk-duration-fast) ease, background-color var(--kk-duration-fast) ease;
+  cursor: pointer;
+  transition: color var(--kk-duration-fast) ease,
+    background-color var(--kk-duration-fast) ease,
+    border-color var(--kk-duration-fast) ease;
 }
 
 .kk-nav-link:hover {
   color: var(--kk-text);
   background-color: var(--kk-bg-subtle);
+  border-color: var(--kk-border);
 }
 
 .kk-nav-link.is-active {
   color: var(--kk-brand-subtle-text);
   background-color: var(--kk-brand-subtle);
+  border-color: var(--kk-success-border);
   font-weight: 600;
 }
 
