@@ -31,26 +31,26 @@ export default function PublicHeader() {
           <div className="d-flex align-items-center justify-content-between gap-2 py-2" style={{ minHeight: "64px" }}>
             <BrandLogo href="/" size={42} />
 
-            <nav aria-label="Navigasi Halaman Utama" className="d-none d-md-flex align-items-center gap-1">
+            <nav aria-label="Navigasi Halaman Utama" className="d-none d-lg-flex align-items-center gap-1">
               {NAV_ITEMS.map((item) => (
-                <a key={item.href} href={item.href} className="kk-nav-link">
+                <a key={item.href} href={item.href} className="kk-nav-link text-nowrap">
                   {item.label}
                 </a>
               ))}
             </nav>
 
-            <div className="d-flex align-items-center gap-2">
+            <div className="d-flex align-items-center gap-2 flex-shrink-0">
               <ThemeToggle />
-              <Link href="/login" className="btn btn-outline-secondary kk-btn kk-btn-compact">
+              <Link href="/login" className="btn btn-outline-secondary kk-btn kk-btn-compact text-nowrap">
                 Masuk
               </Link>
-              <Link href="/register" className="btn btn-teal kk-btn kk-btn-compact d-none d-sm-inline-flex">
+              <Link href="/register" className="btn btn-teal kk-btn kk-btn-compact text-nowrap d-none d-sm-inline-flex">
                 Daftar Gratis
               </Link>
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="btn btn-ghost-secondary kk-icon-btn d-md-none"
+                className="btn btn-ghost-secondary kk-icon-btn d-lg-none"
                 aria-expanded={mobileOpen}
                 aria-controls="kk-public-mobile-nav"
                 aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
@@ -64,7 +64,7 @@ export default function PublicHeader() {
         {mobileOpen && (
           <div
             id="kk-public-mobile-nav"
-            className="d-md-none border-top px-3 py-3 kk-panel-reveal"
+            className="d-lg-none border-top px-3 py-3 kk-panel-reveal"
             style={{ backgroundColor: "var(--kk-bg-subtle)" }}
           >
             <nav aria-label="Navigasi Mobile" className="container-xl px-0 d-flex flex-column gap-1">

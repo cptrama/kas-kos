@@ -130,6 +130,8 @@ export default function RegisterPage() {
           label="Nama Lengkap"
           required
           error={fieldErrors.full_name}
+          reserveFeedbackSpace
+          className="mb-2"
         >
           <div
             className={`input-group input-group-flat ${
@@ -197,6 +199,8 @@ export default function RegisterPage() {
           label="Alamat Email"
           required
           error={fieldErrors.email}
+          reserveFeedbackSpace
+          className="mb-2"
         >
           <div className={`input-group input-group-flat ${fieldErrors.email ? "border-danger" : ""}`}>
             <span className="input-group-text ps-3">
@@ -238,7 +242,8 @@ export default function RegisterPage() {
           required
           error={fieldErrors.password}
           hint="Minimal 6 karakter."
-          className="mb-4"
+          reserveFeedbackSpace
+          className="mb-3"
         >
           <div
             className={`input-group input-group-flat ${fieldErrors.password ? "border-danger" : ""}`}

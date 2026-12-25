@@ -116,6 +116,8 @@ export default function LoginPage() {
           label="Alamat Email atau Username"
           required
           error={fieldErrors.email}
+          reserveFeedbackSpace
+          className="mb-2"
         >
           <div className={`input-group input-group-flat ${fieldErrors.email ? "border-danger" : ""}`}>
             <span className="input-group-text ps-3">
@@ -145,7 +147,7 @@ export default function LoginPage() {
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? "login-email-error" : undefined}
               className="form-control"
-              placeholder="nama@email.com atau superadmin"
+              placeholder="Email atau username"
               autoComplete="username"
             />
           </div>
@@ -156,7 +158,8 @@ export default function LoginPage() {
           label="Kata Sandi"
           required
           error={fieldErrors.password}
-          className="mb-4"
+          reserveFeedbackSpace
+          className="mb-3"
         >
           <div
             className={`input-group input-group-flat ${fieldErrors.password ? "border-danger" : ""}`}
@@ -188,7 +191,7 @@ export default function LoginPage() {
               aria-invalid={Boolean(fieldErrors.password)}
               aria-describedby={fieldErrors.password ? "login-password-error" : undefined}
               className="form-control"
-              placeholder="Masukkan kata sandi akun"
+              placeholder="Kata sandi"
               autoComplete="current-password"
             />
             <span className="input-group-text pe-3">

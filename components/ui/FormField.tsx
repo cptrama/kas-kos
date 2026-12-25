@@ -6,6 +6,7 @@ interface FormFieldProps {
   required?: boolean;
   hint?: string;
   error?: string | null;
+  reserveFeedbackSpace?: boolean;
   rightLabel?: ReactNode;
   children: ReactNode;
   className?: string;
@@ -21,6 +22,7 @@ export function FormField({
   required = false,
   hint,
   error,
+  reserveFeedbackSpace = false,
   rightLabel,
   children,
   className = "mb-3",
@@ -42,16 +44,25 @@ export function FormField({
       {children}
 
       {error ? (
-        <div id={`${id}-error`} className="text-danger small mt-1 fw-medium" role="alert">
+        <div
+          id={`${id}-error`}
+          className="text-danger small mt-1 fw-medium"
+          style={reserveFeedbackSpace ? { minHeight: "1.25rem" } : undefined}
+          role="alert"
+        >
           {error}
         </div>
-      ) : (
-        hint && (
-          <div id={`${id}-hint`} className="form-text text-muted small mt-1">
-            {hint}
-          </div>
-        )
-      )}
+      ) : hint ? (
+        <div
+          id={`${id}-hint`}
+          className="form-text text-muted small mt-1"
+          style={reserveFeedbackSpace ? { minHeight: "1.25rem" } : undefined}
+        >
+          {hint}
+        </div>
+      ) : reserveFeedbackSpace ? (
+        <div className="small mt-1" style={{ minHeight: "1.25rem" }} aria-hidden="true" />
+      ) : null}
     </div>
   );
 }
