@@ -4,17 +4,10 @@ import { useState } from "react";
 import { createExpenseWithSplitAction } from "@/app/actions/expense";
 import { formatRupiah } from "@/lib/utils";
 import { showToast } from "@/components/ui/ToastNotification";
-import {
-  IconReceipt2,
-  IconBolt,
-  IconWifi,
-  IconDroplet,
-  IconFlame,
-  IconTrash,
-  IconToolsKitchen2,
-  IconCheck,
-  IconAlertCircle,
-} from "@tabler/icons-react";
+import { ModalShell } from "@/components/ui/ModalShell";
+import { FormField } from "@/components/ui/FormField";
+import { ActionButton } from "@/components/ui/ActionButton";
+import { IconReceipt2, IconCheck } from "@tabler/icons-react";
 
 interface CreateExpenseModalProps {
   groupId: string;
@@ -34,8 +27,6 @@ export default function CreateExpenseModal({
   const [totalAmount, setTotalAmount] = useState<number>(0);
   const [isLoading, setIsLoading] = useState(false);
 
-  if (!isOpen) return null;
-
   const estimatedSplit = memberCount > 0 ? Math.floor(totalAmount / memberCount) : 0;
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -50,144 +41,143 @@ export default function CreateExpenseModal({
       showToast("danger", res?.error || "Gagal membuat tagihan.");
     } else {
       showToast("success", res.message || "Tagihan berhasil dibuat!");
+      setTotalAmount(0);
       if (onSuccess) onSuccess();
       onClose();
     }
   }
 
   return (
-    <div
-      className="modal modal-blur fade show d-block"
-      style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1050 }}
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Buat Tagihan Kas Bersama"
+      subtitle={`Otomatis dibagi rata ke ${memberCount} anggota aktif kos`}
+      size="lg"
+      isBusy={isLoading}
+      headerIcon={<IconReceipt2 size={20} className="text-teal" />}
+      footer={
+        <div className="d-flex justify-content-end gap-2 w-100">
+          <ActionButton
+            variant="secondary"
+            size="sm"
+            className="kk-btn-compact"
+            onClick={onClose}
+            disabled={isLoading}
+          >
+            Batal
+          </ActionButton>
+          <ActionButton
+            type="submit"
+            form="form-create-expense"
+            variant="primary"
+            size="sm"
+            className="kk-btn-compact"
+            isLoading={isLoading}
+            loadingText="Menyimpan..."
+            leftIcon={<IconCheck size={16} />}
+          >
+            Buat Tagihan &amp; Bagi Rata
+          </ActionButton>
+        </div>
+      }
     >
-      <div className="modal-dialog modal-dialog-centered modal-lg">
-        <div className="modal-content shadow-lg border-0">
-          <div className="modal-header border-bottom">
-            <div className="d-flex align-items-center gap-2">
-              <span className="badge bg-green text-white p-2 rounded-circle">
-                <IconReceipt2 size={20} />
-              </span>
-              <div>
-                <h5 className="modal-title fw-bold m-0">Buat Tagihan Kas Bersama</h5>
-                <span className="text-secondary small">
-                  Otomatis dibagi rata ke {memberCount} anggota aktif kos
-                </span>
-              </div>
-            </div>
-            <button type="button" className="btn-close" onClick={onClose} disabled={isLoading}></button>
+      <form id="form-create-expense" onSubmit={handleSubmit}>
+        <input type="hidden" name="group_id" value={groupId} />
+
+        <div className="row g-3">
+          <div className="col-12">
+            <FormField id="expense-title" label="Judul Tagihan / Pengeluaran" required className="mb-0">
+              <input
+                id="expense-title"
+                type="text"
+                name="title"
+                required
+                className="form-control"
+                placeholder="Contoh: Token Listrik PLN 100rb, Iuran WiFi IndiHome"
+              />
+            </FormField>
           </div>
 
-          <form onSubmit={handleSubmit}>
-            <input type="hidden" name="group_id" value={groupId} />
+          <div className="col-md-6">
+            <FormField id="expense-category" label="Kategori" required className="mb-0">
+              <select
+                id="expense-category"
+                name="category"
+                className="form-select"
+                defaultValue="listrik"
+                required
+              >
+                <option value="listrik">Listrik / Token PLN</option>
+                <option value="wifi">WiFi &amp; Internet</option>
+                <option value="air_galon">Air Minum Galon</option>
+                <option value="gas_lpg">Gas LPG / Dapur</option>
+                <option value="kebersihan">Iuran Kebersihan &amp; Sampah</option>
+                <option value="konsumsi">Beras &amp; Kebutuhan Bersama</option>
+                <option value="lainnya">Pengeluaran Lainnya</option>
+              </select>
+            </FormField>
+          </div>
 
-            <div className="modal-body p-4">
-              <div className="row g-3">
-                {/* Judul Pengeluaran */}
-                <div className="col-12">
-                  <label className="form-label required">Judul Tagihan / Pengeluaran</label>
-                  <input
-                    type="text"
-                    name="title"
-                    required
-                    className="form-control"
-                    placeholder="Contoh: Token Listrik PLN 100rb, Iuran WiFi IndiHome, dsb."
-                  />
-                </div>
+          <div className="col-md-6">
+            <FormField id="expense-due-date" label="Tanggal Jatuh Tempo (Opsional)" className="mb-0">
+              <input id="expense-due-date" type="date" name="due_date" className="form-control" />
+            </FormField>
+          </div>
 
-                {/* Kategori Pengeluaran */}
-                <div className="col-md-6">
-                  <label className="form-label required">Kategori</label>
-                  <select name="category" className="form-select" defaultValue="listrik" required>
-                    <option value="listrik">⚡ Listrik / Token PLN</option>
-                    <option value="wifi">📶 WiFi & Internet</option>
-                    <option value="air_galon">💧 Air Minum Galon</option>
-                    <option value="gas_lpg">🔥 Gas LPG / Dapur</option>
-                    <option value="kebersihan">🧹 Iuran Kebersihan & Sampah</option>
-                    <option value="konsumsi">🍳 Beras & Kebutuhan Bersama</option>
-                    <option value="lainnya">📦 Pengeluaran Lainnya</option>
-                  </select>
-                </div>
+          <div className="col-12">
+            <FormField id="expense-total-amount" label="Total Nominal Tagihan (Rp)" required className="mb-0">
+              <div className="input-group">
+                <span className="input-group-text fw-semibold">Rp</span>
+                <input
+                  id="expense-total-amount"
+                  type="number"
+                  name="total_amount"
+                  required
+                  min="1000"
+                  step="500"
+                  className="form-control form-control-lg fw-bold text-dark tabular-nums"
+                  placeholder="Contoh: 150000"
+                  onChange={(e) => setTotalAmount(parseFloat(e.target.value) || 0)}
+                />
+              </div>
+            </FormField>
+          </div>
 
-                {/* Tanggal Jatuh Tempo */}
-                <div className="col-md-6">
-                  <label className="form-label">Tanggal Jatuh Tempo (Opsional)</label>
-                  <input type="date" name="due_date" className="form-control" />
-                </div>
-
-                {/* Nominal Total Tagihan */}
-                <div className="col-12">
-                  <label className="form-label required">Total Nominal Tagihan (Rp)</label>
-                  <div className="input-group">
-                    <span className="input-group-text fw-bold">Rp</span>
-                    <input
-                      type="number"
-                      name="total_amount"
-                      required
-                      min="1000"
-                      step="500"
-                      className="form-control form-control-lg fw-bold text-dark"
-                      placeholder="Contoh: 150000"
-                      onChange={(e) => setTotalAmount(parseFloat(e.target.value) || 0)}
-                    />
-                  </div>
-                </div>
-
-                {/* Live Split Calculation Card */}
-                {totalAmount > 0 && memberCount > 0 && (
-                  <div className="col-12">
-                    <div className="card bg-teal-lt border-teal border-dashed p-3">
-                      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                        <div>
-                          <div className="text-teal fw-bold">Kalkulasi Auto-Split:</div>
-                          <div className="small text-secondary">
-                            Dibagi rata untuk <strong>{memberCount} penghuni</strong> aktif
-                          </div>
-                        </div>
-                        <div className="text-end">
-                          <span className="text-muted small">Porsi per orang:</span>
-                          <div className="fs-2 fw-extrabold text-teal">
-                            {formatRupiah(estimatedSplit)}
-                          </div>
-                        </div>
-                      </div>
+          {totalAmount > 0 && memberCount > 0 && (
+            <div className="col-12">
+              <div className="kk-surface-subtle p-3 border-success-subtle">
+                <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <div className="text-teal fw-bold">Kalkulasi Auto-Split</div>
+                    <div className="small text-secondary">
+                      Dibagi rata untuk <strong>{memberCount} penghuni</strong> aktif
                     </div>
                   </div>
-                )}
-
-                {/* Keterangan Tambahan */}
-                <div className="col-12">
-                  <label className="form-label">Keterangan / Catatan Tambahan (Opsional)</label>
-                  <textarea
-                    name="description"
-                    rows={2}
-                    className="form-control"
-                    placeholder="Contoh: Dibeli tanggal 20, struk pembelian disimpan di kulkas."
-                  ></textarea>
+                  <div className="text-end">
+                    <span className="text-muted small">Porsi per orang</span>
+                    <div className="fs-2 fw-bold text-teal tabular-nums">
+                      {formatRupiah(estimatedSplit)}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
+          )}
 
-            <div className="modal-footer border-top bg-light">
-              <button
-                type="button"
-                className="btn btn-outline-secondary"
-                onClick={onClose}
-                disabled={isLoading}
-              >
-                Batal
-              </button>
-              <button type="submit" className="btn btn-teal px-4" disabled={isLoading}>
-                {isLoading ? (
-                  <span className="spinner-border spinner-border-sm me-2" role="status"></span>
-                ) : (
-                  <IconCheck size={18} className="me-1" />
-                )}
-                {isLoading ? "Menyimpan..." : "Buat Tagihan & Bagi Rata"}
-              </button>
-            </div>
-          </form>
+          <div className="col-12">
+            <FormField id="expense-description" label="Keterangan Tambahan (Opsional)" className="mb-0">
+              <textarea
+                id="expense-description"
+                name="description"
+                rows={2}
+                className="form-control"
+                placeholder="Contoh: Dibeli tanggal 20, struk pembelian disimpan di kulkas."
+              />
+            </FormField>
+          </div>
         </div>
-      </div>
-    </div>
+      </form>
+    </ModalShell>
   );
 }

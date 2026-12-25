@@ -1,9 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { createGroupAction, joinGroupByCodeAction, updateGroupPaymentInfoAction } from "@/app/actions/group";
-import { IconPlus, IconDoorEnter, IconSettings, IconCopy, IconCheck, IconBuildingCommunity, IconAlertCircle } from "@tabler/icons-react";
+import {
+  createGroupAction,
+  joinGroupByCodeAction,
+  updateGroupPaymentInfoAction,
+} from "@/app/actions/group";
+import {
+  IconPlus,
+  IconDoorEnter,
+  IconSettings,
+  IconCopy,
+  IconCheck,
+  IconBuildingCommunity,
+} from "@tabler/icons-react";
 import { showToast } from "@/components/ui/ToastNotification";
+import { SurfaceCard } from "@/components/ui/SurfaceCard";
+import { ActionButton } from "@/components/ui/ActionButton";
+import { ModalShell } from "@/components/ui/ModalShell";
+import { FormField } from "@/components/ui/FormField";
 
 interface GroupModalsProps {
   activeGroup?: {
@@ -76,231 +91,297 @@ export default function GroupModals({ activeGroup, isAdmin }: GroupModalsProps) 
 
   return (
     <>
-      {/* Action Buttons */}
-      <div className="d-flex gap-2 flex-wrap mb-4">
-        <button className="btn btn-teal d-flex align-items-center gap-2" onClick={() => setShowCreate(true)}>
-          <IconPlus size={18} />
-          <span>Buat Grup Kos Baru</span>
-        </button>
-        <button className="btn btn-outline-secondary d-flex align-items-center gap-2" onClick={() => setShowJoin(true)}>
-          <IconDoorEnter size={18} />
-          <span>Gabung dengan Kode</span>
-        </button>
-        {activeGroup && isAdmin && (
-          <button className="btn btn-outline-teal d-flex align-items-center gap-2" onClick={() => setShowSettings(true)}>
-            <IconSettings size={18} />
-            <span>Atur Rekening Kas</span>
-          </button>
+      {/* Action Controls & Invite Strip */}
+      <div className="d-flex flex-column gap-3">
+        <div className="d-flex gap-2 flex-wrap">
+          <ActionButton
+            variant="primary"
+            size="sm"
+            className="kk-btn-compact"
+            leftIcon={<IconPlus size={16} />}
+            onClick={() => setShowCreate(true)}
+          >
+            Buat Grup Kos Baru
+          </ActionButton>
+          <ActionButton
+            variant="secondary"
+            size="sm"
+            className="kk-btn-compact"
+            leftIcon={<IconDoorEnter size={16} />}
+            onClick={() => setShowJoin(true)}
+          >
+            Gabung dengan Kode
+          </ActionButton>
+          {activeGroup && isAdmin && (
+            <ActionButton
+              variant="outline-primary"
+              size="sm"
+              className="kk-btn-compact"
+              leftIcon={<IconSettings size={16} />}
+              onClick={() => setShowSettings(true)}
+            >
+              Atur Rekening Kas
+            </ActionButton>
+          )}
+        </div>
+
+        {activeGroup && (
+          <SurfaceCard elevation="flat" padding="sm">
+            <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+              <div className="d-flex align-items-center gap-2 min-w-0">
+                <IconBuildingCommunity size={19} className="text-teal flex-shrink-0" />
+                <div className="small text-secondary">
+                  Bagikan kode 6 digit di samping kepada penghuni baru agar bergabung ke{" "}
+                  <strong className="text-dark">{activeGroup.group_name}</strong>.
+                </div>
+              </div>
+
+              <div className="kk-surface-subtle px-3 py-2 d-inline-flex align-items-center justify-content-between gap-3 flex-shrink-0">
+                <div className="d-flex align-items-center gap-2">
+                  <span className="text-muted small">Kode Invite</span>
+                  <span className="fs-3 fw-bold text-teal font-monospace tabular-nums">
+                    {activeGroup.invite_code}
+                  </span>
+                </div>
+                <ActionButton
+                  variant="outline-primary"
+                  size="sm"
+                  className="btn-sm"
+                  leftIcon={isCopied ? <IconCheck size={15} /> : <IconCopy size={15} />}
+                  onClick={copyInviteCode}
+                >
+                  {isCopied ? "Tersalin" : "Salin"}
+                </ActionButton>
+              </div>
+            </div>
+          </SurfaceCard>
         )}
       </div>
 
-      {/* Banner Info Grup Aktif & Kode Undangan */}
-      {activeGroup && (
-        <div className="card shadow-sm border-0 mb-4 bg-white">
-          <div className="card-body p-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
-            <div>
-              <div className="d-flex align-items-center gap-2">
-                <span className="badge bg-teal-lt p-2 rounded-circle">
-                  <IconBuildingCommunity size={20} />
-                </span>
-                <h3 className="card-title m-0 fw-bold">{activeGroup.group_name}</h3>
-              </div>
-              <p className="text-muted small mt-1 mb-0">
-                Bagikan kode 6-digit di bawah ini kepada teman kontrakan untuk bergabung.
-              </p>
-            </div>
-            <div className="d-flex align-items-center gap-2 bg-light p-2 rounded border">
-              <span className="text-muted small">Kode Invite:</span>
-              <span className="fs-3 fw-bold text-teal letter-spacing-1">{activeGroup.invite_code}</span>
-              <button
-                className="btn btn-sm btn-outline-teal d-flex align-items-center gap-1"
-                onClick={copyInviteCode}
-                title="Salin Kode"
-              >
-                {isCopied ? <IconCheck size={16} /> : <IconCopy size={16} />}
-                <span>{isCopied ? "Tersalin!" : "Salin"}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Modal: Buat Grup Kos */}
-      {showCreate && (
-        <div className="modal modal-blur fade show d-block" style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1055 }}>
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content shadow-lg border-0">
-              <div className="modal-header border-bottom">
-                <h5 className="modal-title fw-bold">Buat Grup Kamar Kos Baru</h5>
-                <button type="button" className="btn-close" onClick={() => setShowCreate(false)} disabled={isLoading}></button>
-              </div>
-              <form onSubmit={handleCreateGroup}>
-                <div className="modal-body p-4">
-                  <div className="mb-3">
-                    <label className="form-label required">Nama Grup Kos / Kontrakan</label>
-                    <input
-                      type="text"
-                      name="group_name"
-                      required
-                      className="form-control"
-                      placeholder="Contoh: Kontrakan Mawar No. 4"
-                    />
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label">Deskripsi / Alamat Singkat</label>
-                    <input
-                      type="text"
-                      name="description"
-                      className="form-control"
-                      placeholder="Contoh: Jl. Sukabumi No. 12"
-                    />
-                  </div>
-                  <hr className="my-3" />
-                  <h6 className="text-muted mb-2">Informasi Rekening Pembayaran (Opsional)</h6>
-                  <div className="mb-2">
-                    <label className="form-label">Nama Bank / E-Wallet</label>
-                    <input
-                      type="text"
-                      name="payment_bank"
-                      className="form-control"
-                      placeholder="Contoh: BCA / DANA / GoPay"
-                    />
-                  </div>
-                  <div className="mb-2">
-                    <label className="form-label">Nomor Rekening / No. HP</label>
-                    <input
-                      type="text"
-                      name="payment_account_number"
-                      className="form-control"
-                      placeholder="Contoh: 1234567890"
-                    />
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label">Atas Nama Pemilik Rekening</label>
-                    <input
-                      type="text"
-                      name="payment_holder_name"
-                      className="form-control"
-                      placeholder="Contoh: Budi (Bendahara)"
-                    />
-                  </div>
-                </div>
-                <div className="modal-footer border-top">
-                  <button type="button" className="btn btn-secondary" onClick={() => setShowCreate(false)} disabled={isLoading}>
-                    Batal
-                  </button>
-                  <button type="submit" disabled={isLoading} className="btn btn-teal">
-                    {isLoading ? "Menyimpan..." : "Buat Grup Sekarang"}
-                  </button>
-                </div>
-              </form>
-            </div>
+      <ModalShell
+        isOpen={showCreate}
+        onClose={() => setShowCreate(false)}
+        title="Buat Grup Kamar Kos Baru"
+        isBusy={isLoading}
+        footer={
+          <div className="d-flex justify-content-end gap-2 w-100">
+            <ActionButton
+              variant="secondary"
+              size="sm"
+              className="kk-btn-compact"
+              onClick={() => setShowCreate(false)}
+              disabled={isLoading}
+            >
+              Batal
+            </ActionButton>
+            <ActionButton
+              type="submit"
+              form="form-create-group"
+              variant="primary"
+              size="sm"
+              className="kk-btn-compact"
+              isLoading={isLoading}
+              loadingText="Menyimpan..."
+            >
+              Buat Grup Sekarang
+            </ActionButton>
           </div>
-        </div>
-      )}
+        }
+      >
+        <form id="form-create-group" onSubmit={handleCreateGroup}>
+          <FormField id="create-group-name" label="Nama Grup Kos / Kontrakan" required>
+            <input
+              id="create-group-name"
+              type="text"
+              name="group_name"
+              required
+              className="form-control"
+              placeholder="Contoh: Kontrakan Mawar No. 4"
+            />
+          </FormField>
+
+          <FormField id="create-group-desc" label="Deskripsi / Alamat Singkat">
+            <input
+              id="create-group-desc"
+              type="text"
+              name="description"
+              className="form-control"
+              placeholder="Contoh: Jl. Sukabumi No. 12"
+            />
+          </FormField>
+
+          <div className="border-top pt-3 mt-3">
+            <div className="fw-semibold text-dark small mb-2">
+              Informasi Rekening Pembayaran (Opsional)
+            </div>
+
+            <FormField id="create-payment-bank" label="Nama Bank / E-Wallet" className="mb-2">
+              <input
+                id="create-payment-bank"
+                type="text"
+                name="payment_bank"
+                className="form-control"
+                placeholder="Contoh: BCA / DANA / GoPay"
+              />
+            </FormField>
+
+            <FormField id="create-payment-number" label="Nomor Rekening / No. HP" className="mb-2">
+              <input
+                id="create-payment-number"
+                type="text"
+                name="payment_account_number"
+                className="form-control font-monospace"
+                placeholder="Contoh: 1234567890"
+              />
+            </FormField>
+
+            <FormField id="create-payment-holder" label="Atas Nama Pemilik Rekening" className="mb-0">
+              <input
+                id="create-payment-holder"
+                type="text"
+                name="payment_holder_name"
+                className="form-control"
+                placeholder="Contoh: Budi (Bendahara)"
+              />
+            </FormField>
+          </div>
+        </form>
+      </ModalShell>
 
       {/* Modal: Gabung Grup via Kode */}
-      {showJoin && (
-        <div className="modal modal-blur fade show d-block" style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1055 }}>
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content shadow-lg border-0">
-              <div className="modal-header border-bottom">
-                <h5 className="modal-title fw-bold">Gabung ke Grup Kos</h5>
-                <button type="button" className="btn-close" onClick={() => setShowJoin(false)} disabled={isLoading}></button>
-              </div>
-              <form onSubmit={handleJoinGroup}>
-                <div className="modal-body p-4">
-                  <div className="mb-3">
-                    <label className="form-label required">Masukkan Kode Undangan 6-Karakter</label>
-                    <input
-                      type="text"
-                      name="invite_code"
-                      required
-                      maxLength={6}
-                      className="form-control text-center fs-2 fw-bold text-uppercase letter-spacing-1"
-                      placeholder="ABC123"
-                    />
-                    <small className="form-hint text-center d-block mt-2">
-                      Minta 6 digit kode unik kepada bendahara / teman kos Anda.
-                    </small>
-                  </div>
-                </div>
-                <div className="modal-footer border-top">
-                  <button type="button" className="btn btn-secondary" onClick={() => setShowJoin(false)} disabled={isLoading}>
-                    Batal
-                  </button>
-                  <button type="submit" disabled={isLoading} className="btn btn-teal">
-                    {isLoading ? "Memproses..." : "Gabung ke Grup"}
-                  </button>
-                </div>
-              </form>
-            </div>
+      <ModalShell
+        isOpen={showJoin}
+        onClose={() => setShowJoin(false)}
+        title="Gabung ke Grup Kos"
+        isBusy={isLoading}
+        footer={
+          <div className="d-flex justify-content-end gap-2 w-100">
+            <ActionButton
+              variant="secondary"
+              size="sm"
+              className="kk-btn-compact"
+              onClick={() => setShowJoin(false)}
+              disabled={isLoading}
+            >
+              Batal
+            </ActionButton>
+            <ActionButton
+              type="submit"
+              form="form-join-group"
+              variant="primary"
+              size="sm"
+              className="kk-btn-compact"
+              isLoading={isLoading}
+              loadingText="Memproses..."
+            >
+              Gabung ke Grup
+            </ActionButton>
           </div>
-        </div>
-      )}
+        }
+      >
+        <form id="form-join-group" onSubmit={handleJoinGroup}>
+          <FormField
+            id="join-invite-code"
+            label="Kode Undangan 6-Karakter"
+            required
+            hint="Minta 6 digit kode unik dari koordinator atau teman kos Anda."
+            className="mb-0"
+          >
+            <input
+              id="join-invite-code"
+              type="text"
+              name="invite_code"
+              required
+              maxLength={6}
+              className="form-control text-center fs-2 fw-bold text-uppercase font-monospace tabular-nums"
+              placeholder="ABC123"
+            />
+          </FormField>
+        </form>
+      </ModalShell>
 
       {/* Modal: Atur Rekening Kas */}
-      {showSettings && activeGroup && (
-        <div className="modal modal-blur fade show d-block" style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1055 }}>
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content shadow-lg border-0">
-              <div className="modal-header border-bottom">
-                <h5 className="modal-title fw-bold">Pengaturan Rekening Tujuan Transfer</h5>
-                <button type="button" className="btn-close" onClick={() => setShowSettings(false)} disabled={isLoading}></button>
-              </div>
-              <form onSubmit={handleUpdateSettings}>
-                <input type="hidden" name="group_id" value={activeGroup.id} />
-                <div className="modal-body p-4">
-                  <p className="text-muted small mb-3">
-                    Informasi ini akan muncul di dashboard anggota saat mereka akan mentransfer uang kas bersama.
-                  </p>
-                  <div className="mb-3">
-                    <label className="form-label required">Nama Bank / E-Wallet</label>
-                    <input
-                      type="text"
-                      name="payment_bank"
-                      required
-                      defaultValue={activeGroup.payment_bank || ""}
-                      className="form-control"
-                      placeholder="BCA / Mandiri / BRI / DANA / GoPay"
-                    />
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label required">Nomor Rekening / No. HP E-Wallet</label>
-                    <input
-                      type="text"
-                      name="payment_account_number"
-                      required
-                      defaultValue={activeGroup.payment_account_number || ""}
-                      className="form-control"
-                      placeholder="Contoh: 5220304911 atau 08123456789"
-                    />
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label required">Nama Pemilik Rekening</label>
-                    <input
-                      type="text"
-                      name="payment_holder_name"
-                      required
-                      defaultValue={activeGroup.payment_holder_name || ""}
-                      className="form-control"
-                      placeholder="Contoh: Budi Santoso (Bendahara)"
-                    />
-                  </div>
-                </div>
-                <div className="modal-footer border-top">
-                  <button type="button" className="btn btn-secondary" onClick={() => setShowSettings(false)} disabled={isLoading}>
-                    Batal
-                  </button>
-                  <button type="submit" disabled={isLoading} className="btn btn-teal">
-                    {isLoading ? "Menyimpan..." : "Simpan Perubahan"}
-                  </button>
-                </div>
-              </form>
-            </div>
+      <ModalShell
+        isOpen={Boolean(showSettings && activeGroup)}
+        onClose={() => setShowSettings(false)}
+        title="Pengaturan Rekening Tujuan Transfer"
+        isBusy={isLoading}
+        footer={
+          <div className="d-flex justify-content-end gap-2 w-100">
+            <ActionButton
+              variant="secondary"
+              size="sm"
+              className="kk-btn-compact"
+              onClick={() => setShowSettings(false)}
+              disabled={isLoading}
+            >
+              Batal
+            </ActionButton>
+            <ActionButton
+              type="submit"
+              form="form-settings-group"
+              variant="primary"
+              size="sm"
+              className="kk-btn-compact"
+              isLoading={isLoading}
+              loadingText="Menyimpan..."
+            >
+              Simpan Perubahan
+            </ActionButton>
           </div>
-        </div>
-      )}
+        }
+      >
+        {activeGroup && (
+          <form id="form-settings-group" onSubmit={handleUpdateSettings}>
+            <input type="hidden" name="group_id" value={activeGroup.id} />
+            <p className="text-secondary small mb-3">
+              Informasi ini tampil di dashboard seluruh anggota saat mentransfer iuran kas.
+            </p>
+
+            <FormField id="settings-payment-bank" label="Nama Bank / E-Wallet" required>
+              <input
+                id="settings-payment-bank"
+                type="text"
+                name="payment_bank"
+                required
+                defaultValue={activeGroup.payment_bank || ""}
+                className="form-control"
+                placeholder="BCA / Mandiri / BRI / DANA / GoPay"
+              />
+            </FormField>
+
+            <FormField id="settings-payment-number" label="Nomor Rekening / No. HP E-Wallet" required>
+              <input
+                id="settings-payment-number"
+                type="text"
+                name="payment_account_number"
+                required
+                defaultValue={activeGroup.payment_account_number || ""}
+                className="form-control font-monospace"
+                placeholder="Contoh: 5220304911 atau 08123456789"
+              />
+            </FormField>
+
+            <FormField
+              id="settings-payment-holder"
+              label="Nama Pemilik Rekening"
+              required
+              className="mb-0"
+            >
+              <input
+                id="settings-payment-holder"
+                type="text"
+                name="payment_holder_name"
+                required
+                defaultValue={activeGroup.payment_holder_name || ""}
+                className="form-control"
+                placeholder="Contoh: Budi Santoso (Bendahara)"
+              />
+            </FormField>
+          </form>
+        )}
+      </ModalShell>
     </>
   );
 }

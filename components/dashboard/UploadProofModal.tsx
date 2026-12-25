@@ -4,18 +4,13 @@ import { useState, useRef } from "react";
 import { uploadPaymentProofAction } from "@/app/actions/expense";
 import { formatRupiah } from "@/lib/utils";
 import { showToast } from "@/components/ui/ToastNotification";
-import {
-  IconUpload,
-  IconX,
-  IconPhoto,
-  IconAlertCircle,
-  IconCheck,
-  IconReceipt2,
-  IconNotes,
-} from "@tabler/icons-react";
+import { ModalShell } from "@/components/ui/ModalShell";
+import { FormField } from "@/components/ui/FormField";
+import { ActionButton } from "@/components/ui/ActionButton";
+import { IconUpload, IconReceipt2 } from "@tabler/icons-react";
 
 export interface UploadProofModalItem {
-  id: string; // bill_item_id
+  id: string;
   expenseTitle: string;
   splitAmount: number;
 }
@@ -36,8 +31,6 @@ export default function UploadProofModal({
   const [isLoading, setIsLoading] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  if (!isOpen || !item) return null;
 
   function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -81,6 +74,7 @@ export default function UploadProofModal({
         showToast("danger", res?.error || "Gagal mengunggah bukti pembayaran.");
       } else {
         showToast("success", res.message || "Bukti transfer berhasil dikirim!");
+        setPreviewUrl(null);
         onSuccess?.();
         onClose();
       }
@@ -92,131 +86,102 @@ export default function UploadProofModal({
   }
 
   return (
-    <div
-      className="modal modal-blur fade show d-block"
-      tabIndex={-1}
-      role="dialog"
-      style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+    <ModalShell
+      isOpen={Boolean(isOpen && item)}
+      onClose={onClose}
+      title="Konfirmasi Pembayaran Kas"
+      statusAccent="brand"
+      isBusy={isLoading}
+      headerIcon={<IconUpload size={20} className="text-teal" />}
+      footer={
+        <div className="d-flex justify-content-between gap-2 w-100">
+          <ActionButton
+            variant="secondary"
+            size="sm"
+            className="kk-btn-compact"
+            onClick={onClose}
+            disabled={isLoading}
+          >
+            Batal
+          </ActionButton>
+          <ActionButton
+            type="submit"
+            form="form-upload-proof"
+            variant="primary"
+            size="sm"
+            className="kk-btn-compact"
+            isLoading={isLoading}
+            loadingText="Mengunggah Bukti..."
+            leftIcon={<IconUpload size={16} />}
+          >
+            Kirim Bukti Pembayaran
+          </ActionButton>
+        </div>
+      }
     >
-      <div className="modal-dialog modal-dialog-centered" role="document">
-        <div className="modal-content shadow-lg border-0 rounded-3 overflow-hidden">
-          {/* Header */}
-          <div className="modal-header bg-teal text-white py-3">
-            <div className="d-flex align-items-center gap-2">
-              <span className="badge bg-white text-teal p-1 rounded-circle">
-                <IconUpload size={18} />
-              </span>
-              <h5 className="modal-title fw-bold m-0 text-white">Konfirmasi Pembayaran Kas</h5>
+      {item && (
+        <form id="form-upload-proof" onSubmit={handleSubmit}>
+          <div className="kk-surface-subtle p-3 mb-3">
+            <div className="text-secondary small">Tagihan yang Dibayar</div>
+            <div className="fs-4 fw-bold text-dark d-flex align-items-center gap-2 mt-1">
+              <IconReceipt2 size={18} className="text-teal" />
+              <span>{item.expenseTitle}</span>
             </div>
-            <button
-              type="button"
-              className="btn-close btn-close-white"
-              onClick={onClose}
-              disabled={isLoading}
-              aria-label="Close"
-            ></button>
+            <div className="text-secondary small mt-2">Nominal Patungan Anda</div>
+            <div className="fs-2 fw-bold text-teal tabular-nums mt-1">
+              {formatRupiah(item.splitAmount)}
+            </div>
           </div>
 
-          <form onSubmit={handleSubmit}>
-            <div className="modal-body p-4">
-              {/* Info Tagihan yang Sedang Dibayar */}
-              <div className="bg-light p-3 rounded-3 border mb-3">
-                <div className="text-secondary small fw-medium">Tagihan yang Dibayar:</div>
-                <div className="fs-3 fw-bold text-dark d-flex align-items-center gap-2">
-                  <IconReceipt2 size={20} className="text-teal" />
-                  <span>{item.expenseTitle}</span>
-                </div>
-                <div className="mt-2 text-secondary small fw-medium">Nominal Patungan Anda:</div>
-                <div className="fs-2 fw-extrabold text-teal">
-                  {formatRupiah(item.splitAmount)}
-                </div>
-              </div>
+          <FormField
+            id="upload-proof-file"
+            label="Foto Bukti Transfer (Screenshot m-Banking / Struk)"
+            required
+            hint="Mendukung JPG, PNG, atau WEBP dengan ukuran maksimal 5 MB."
+          >
+            <input
+              id="upload-proof-file"
+              type="file"
+              name="proof_file"
+              ref={fileInputRef}
+              accept="image/jpeg,image/png,image/webp,image/jpg"
+              required
+              onChange={handleFileChange}
+              className="form-control"
+              disabled={isLoading}
+            />
+          </FormField>
 
-              {/* Upload Foto Input */}
-              <div className="mb-3">
-                <label className="form-label fw-semibold text-dark">
-                  Foto Bukti Transfer (Screenshot m-Banking / Struk) <span className="text-danger">*</span>
-                </label>
-                <input
-                  type="file"
-                  name="proof_file"
-                  ref={fileInputRef}
-                  accept="image/jpeg,image/png,image/webp,image/jpg"
-                  required
-                  onChange={handleFileChange}
-                  className="form-control"
-                  disabled={isLoading}
-                />
-                <div className="form-text text-muted small" style={{ fontSize: "11px" }}>
-                  Mendukung JPG, PNG, atau WEBP. Ukuran maksimal 5 MB.
-                </div>
-              </div>
-
-              {/* Pratinjau Gambar / Preview */}
-              {previewUrl && (
-                <div className="mb-3 text-center bg-dark-lt p-2 rounded border">
-                  <div className="text-muted small mb-1 fw-medium">Pratinjau Struk:</div>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={previewUrl}
-                    alt="Pratinjau Bukti Transfer"
-                    className="img-fluid rounded border shadow-sm"
-                    style={{ maxHeight: "200px", objectFit: "contain" }}
-                  />
-                </div>
-              )}
-
-              {/* Catatan Opsional */}
-              <div className="mb-3">
-                <label className="form-label fw-semibold text-dark d-flex align-items-center gap-1">
-                  <IconNotes size={16} className="text-secondary" />
-                  <span>Catatan Tambahan (Opsional)</span>
-                </label>
-                <input
-                  type="text"
-                  name="notes"
-                  className="form-control"
-                  placeholder="Contoh: Transfer via BCA an Budi, jam 19.30"
-                  disabled={isLoading}
-                />
-              </div>
-
-              <div className="small text-muted bg-azure-lt p-2 rounded">
-                💡 Setelah bukti transfer terkirim, status tagihan Anda otomatis berubah menjadi <strong>Menunggu Verifikasi</strong> hingga koordinator kos menyetujuinya.
-              </div>
+          {previewUrl && (
+            <div className="mb-3 text-center kk-surface-subtle p-2">
+              <div className="text-muted small mb-1 fw-medium">Pratinjau Struk</div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={previewUrl}
+                alt="Pratinjau Bukti Transfer"
+                className="img-fluid rounded border"
+                style={{ maxHeight: "200px", objectFit: "contain" }}
+              />
             </div>
+          )}
 
-            {/* Modal Footer */}
-            <div className="modal-footer bg-light py-2 px-4 d-flex justify-content-between">
-              <button
-                type="button"
-                className="btn btn-outline-secondary"
-                onClick={onClose}
-                disabled={isLoading}
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="btn btn-teal d-flex align-items-center gap-2 fw-bold shadow-sm"
-              >
-                {isLoading ? (
-                  <>
-                    <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                    <span>Mengunggah Bukti...</span>
-                  </>
-                ) : (
-                  <>
-                    <IconUpload size={18} />
-                    <span>Kirim Bukti Pembayaran</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
+          <FormField
+            id="upload-proof-notes"
+            label="Catatan Tambahan (Opsional)"
+            hint="Setelah terkirim, status tagihan berubah menjadi Menunggu Verifikasi hingga koordinator menyetujuinya."
+            className="mb-0"
+          >
+            <input
+              id="upload-proof-notes"
+              type="text"
+              name="notes"
+              className="form-control"
+              placeholder="Contoh: Transfer via BCA a.n. Budi, pukul 19.30"
+              disabled={isLoading}
+            />
+          </FormField>
+        </form>
+      )}
+    </ModalShell>
   );
 }

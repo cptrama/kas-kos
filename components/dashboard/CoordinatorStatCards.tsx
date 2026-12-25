@@ -1,90 +1,82 @@
 import { GroupFinancialStats } from "@/app/actions/expense";
 import { formatRupiah } from "@/lib/utils";
-import { IconWallet, IconClock, IconUsers, IconCheck, IconAlertCircle } from "@tabler/icons-react";
+import { SurfaceCard } from "@/components/ui/SurfaceCard";
+import { IconWallet, IconClock, IconUsers } from "@tabler/icons-react";
 
 interface CoordinatorStatCardsProps {
   stats: GroupFinancialStats;
 }
 
+/**
+ * Ringkasan keuangan grup dengan hirarki bobot yang jelas:
+ * nominal kas & tunggakan ditekankan dengan tabular-nums, sedangkan jumlah anggota bersifat pendukung.
+ */
 export default function CoordinatorStatCards({ stats }: CoordinatorStatCardsProps) {
+  const hasPending = stats.totalPending > 0;
+
   return (
-    <div className="row row-cards mb-4">
-      {/* Stat Card 1: Total Kas Terkumpul */}
-      <div className="col-sm-6 col-lg-4">
-        <div className="card shadow-sm border-0 h-100">
-          <div className="card-status-top bg-green"></div>
-          <div className="card-body p-4">
-            <div className="row align-items-center">
-              <div className="col-auto">
-                <span className="avatar avatar-md bg-green text-white rounded-circle">
-                  <IconWallet size={24} />
-                </span>
-              </div>
-              <div className="col">
-                <div className="text-secondary small fw-medium">Total Kas Terkumpul</div>
-                <div className="fs-2 fw-bold text-dark mt-1">
-                  {formatRupiah(stats.totalCollected)}
-                </div>
-              </div>
+    <section aria-label="Ringkasan Keuangan Kamar Kos">
+      <div className="row g-3">
+        {/* Metrik 1: Kas Terkumpul */}
+        <div className="col-sm-6 col-lg-5">
+          <SurfaceCard elevation="flat" padding="md" className="h-100">
+            <div className="d-flex align-items-center justify-content-between text-secondary small fw-medium">
+              <span>Total Kas Terkumpul</span>
+              <IconWallet size={18} className="text-teal" />
             </div>
-            <div className="mt-3 d-flex align-items-center gap-1 text-teal small">
-              <IconCheck size={16} />
-              <span>Dana iuran yang telah terverifikasi lunas</span>
+            <div className="fs-1 fw-bold text-dark mt-2 tabular-nums">
+              {formatRupiah(stats.totalCollected)}
             </div>
-          </div>
+            <div className="text-secondary small mt-1">
+              Akumulasi iuran berstatus lunas pada grup ini
+            </div>
+          </SurfaceCard>
         </div>
-      </div>
 
-      {/* Stat Card 2: Sisa Tunggakan */}
-      <div className="col-sm-6 col-lg-4">
-        <div className="card shadow-sm border-0 h-100">
-          <div className="card-status-top bg-yellow"></div>
-          <div className="card-body p-4">
-            <div className="row align-items-center">
-              <div className="col-auto">
-                <span className="avatar avatar-md bg-yellow text-white rounded-circle">
-                  <IconClock size={24} />
-                </span>
-              </div>
-              <div className="col">
-                <div className="text-secondary small fw-medium">Sisa Tunggakan</div>
-                <div className="fs-2 fw-bold text-dark mt-1">
-                  {formatRupiah(stats.totalPending)}
-                </div>
-              </div>
+        {/* Metrik 2: Sisa Tunggakan (Diberi elevasi saat ada tunggakan aktif) */}
+        <div className="col-sm-6 col-lg-4">
+          <SurfaceCard
+            elevation={hasPending ? "elevated" : "flat"}
+            accentTop={hasPending ? "warning" : undefined}
+            padding="md"
+            className="h-100"
+          >
+            <div className="d-flex align-items-center justify-content-between text-secondary small fw-medium">
+              <span>Sisa Tunggakan</span>
+              <IconClock size={18} className={hasPending ? "text-warning" : "text-secondary"} />
             </div>
-            <div className="mt-3 d-flex align-items-center gap-1 text-warning small">
-              <IconAlertCircle size={16} />
-              <span>Belum lunas / menunggu verifikasi</span>
+            <div
+              className={`fs-1 fw-bold mt-2 tabular-nums ${
+                hasPending ? "text-warning" : "text-dark"
+              }`}
+            >
+              {formatRupiah(stats.totalPending)}
             </div>
-          </div>
+            <div className="text-secondary small mt-1">
+              {hasPending
+                ? "Belum dibayar atau menunggu verifikasi"
+                : "Seluruh tagihan grup saat ini sudah lunas"}
+            </div>
+          </SurfaceCard>
         </div>
-      </div>
 
-      {/* Stat Card 3: Jumlah Anggota Aktif */}
-      <div className="col-sm-6 col-lg-4">
-        <div className="card shadow-sm border-0 h-100">
-          <div className="card-status-top bg-blue"></div>
-          <div className="card-body p-4">
-            <div className="row align-items-center">
-              <div className="col-auto">
-                <span className="avatar avatar-md bg-blue text-white rounded-circle">
-                  <IconUsers size={24} />
-                </span>
-              </div>
-              <div className="col">
-                <div className="text-secondary small fw-medium">Jumlah Anggota Aktif</div>
-                <div className="fs-2 fw-bold text-dark mt-1">
-                  {stats.activeMembersCount} <span className="fs-4 fw-normal text-secondary">Orang</span>
-                </div>
-              </div>
+        {/* Metrik 3: Anggota Aktif (Pendukung, lebih ringkas) */}
+        <div className="col-12 col-lg-3">
+          <SurfaceCard elevation="subtle" padding="md" className="h-100">
+            <div className="d-flex align-items-center justify-content-between text-secondary small fw-medium">
+              <span>Penghuni Terdaftar</span>
+              <IconUsers size={18} className="text-secondary" />
             </div>
-            <div className="mt-3 text-secondary small">
-              Penghuni terdaftar di kamar kos ini
+            <div className="fs-2 fw-bold text-dark mt-2 tabular-nums">
+              {stats.activeMembersCount}{" "}
+              <span className="fs-4 fw-normal text-secondary">Orang</span>
             </div>
-          </div>
+            <div className="text-secondary small mt-1">
+              Pembagi otomatis tagihan baru
+            </div>
+          </SurfaceCard>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

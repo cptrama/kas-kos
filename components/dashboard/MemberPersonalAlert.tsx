@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { formatRupiah, formatDateIndo } from "@/lib/utils";
 import UploadProofModal, { UploadProofModalItem } from "@/components/dashboard/UploadProofModal";
+import { SurfaceCard } from "@/components/ui/SurfaceCard";
+import { StatusBadge } from "@/components/ui/StatusBadge";
+import { ActionButton } from "@/components/ui/ActionButton";
 import {
   IconAlertTriangle,
   IconCheck,
   IconClock,
-  IconSparkles,
   IconInfoCircle,
   IconUpload,
 } from "@tabler/icons-react";
@@ -33,7 +35,6 @@ export default function MemberPersonalAlert({
 }: MemberPersonalAlertProps) {
   const [selectedUploadItem, setSelectedUploadItem] = useState<UploadProofModalItem | null>(null);
 
-  // Hitung agregat tagihan pribadi
   const pendingBills = bills.filter((b) => b.status === "pending");
   const waitingBills = bills.filter((b) => b.status === "waiting_approval");
   const paidBills = bills.filter((b) => b.status === "paid");
@@ -43,139 +44,115 @@ export default function MemberPersonalAlert({
 
   return (
     <>
-      {/* Modal Upload Bukti Transfer */}
       <UploadProofModal
         item={selectedUploadItem}
         isOpen={Boolean(selectedUploadItem)}
         onClose={() => setSelectedUploadItem(null)}
       />
 
-      {/* 1. Kondisi: Ada tagihan yang belum dibayar (PENDING) -> Alert Box Merah/Kuning Mencolok */}
+      {/* 1. Tagihan tertunggak -> Prioritas tinggi (Elevated + Aksen Merah) */}
       {pendingBills.length > 0 && (
-        <div className="alert alert-danger bg-danger-lt border-danger shadow-sm mb-4 p-4 rounded-3" role="alert">
-          <div className="d-flex align-items-start gap-3">
-            <div className="avatar avatar-md bg-danger text-white rounded-circle flex-shrink-0">
-              <IconAlertTriangle size={24} />
-            </div>
-            <div className="w-100">
-              <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1">
-                <h3 className="alert-title fw-bold text-danger m-0 fs-3">
-                  Tagihan Kas Belum Lunas
-                </h3>
-                <span className="badge bg-danger text-white px-3 py-1 fs-5 fw-bold">
-                  {pendingBills.length} Tagihan Tertunggak
-                </span>
+        <SurfaceCard elevation="elevated" accentTop="danger" padding="md">
+          <div className="d-flex flex-column gap-3">
+            <div className="d-flex align-items-start justify-content-between flex-wrap gap-2">
+              <div className="d-flex align-items-center gap-2">
+                <IconAlertTriangle size={20} className="text-danger flex-shrink-0" />
+                <h2 className="h4 fw-bold text-danger m-0">Tagihan Kas Belum Lunas</h2>
               </div>
+              <StatusBadge tone="danger">
+                {pendingBills.length} Tagihan Tertunggak
+              </StatusBadge>
+            </div>
 
-              <p className="mb-2 text-dark fs-3">
-                Halo <strong>{userName}</strong>, kamu memiliki tagihan belum lunas sebesar{" "}
-                <span className="fw-extrabold text-danger underline text-decoration-underline">
-                  {formatRupiah(totalPendingAmount)}
-                </span>{" "}
-                untuk <strong>{pendingBills.map((b) => b.expenseTitle).join(", ")}</strong>.
-              </p>
+            <p className="m-0 text-dark">
+              Halo <strong>{userName}</strong>, total kewajiban iuran Anda yang belum dibayar sebesar{" "}
+              <strong className="text-danger tabular-nums">{formatRupiah(totalPendingAmount)}</strong>.
+              Lakukan transfer ke rekening kas tujuan di bawah, lalu unggah bukti bayar pada rincian berikut:
+            </p>
 
-              {/* Rincian Tagihan & Tombol Upload Bukti 1-Klik */}
-              <div className="mt-3 pt-2 border-top border-danger-subtle">
-                <div className="small text-secondary fw-semibold mb-2">Rincian Patungan Kamu:</div>
-                <div className="d-flex flex-wrap gap-2 align-items-center">
-                  {pendingBills.map((b) => (
-                    <div
-                      key={b.billItemId}
-                      className="bg-white p-2 px-3 rounded border border-danger-subtle shadow-xs d-flex align-items-center justify-content-between gap-3 flex-wrap"
-                    >
-                      <div>
-                        <span className="fw-bold text-dark">{b.expenseTitle}</span>:{" "}
-                        <span className="text-danger fw-extrabold">{formatRupiah(b.splitAmount)}</span>
-                        {b.dueDate && (
-                          <span className="text-muted small ms-1" style={{ fontSize: "11px" }}>
-                            • Jatuh tempo: {formatDateIndo(b.dueDate)}
-                          </span>
-                        )}
-                      </div>
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-teal d-flex align-items-center gap-1 shadow-xs"
-                        onClick={() =>
-                          setSelectedUploadItem({
-                            id: b.billItemId,
-                            expenseTitle: b.expenseTitle,
-                            splitAmount: b.splitAmount,
-                          })
-                        }
-                      >
-                        <IconUpload size={14} />
-                        <span>Upload Bukti Bayar</span>
-                      </button>
+            <div className="d-flex flex-column gap-2 pt-2 border-top">
+              {pendingBills.map((b) => (
+                <div
+                  key={b.billItemId}
+                  className="kk-surface-subtle p-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <div className="fw-bold text-dark">{b.expenseTitle}</div>
+                    <div className="small text-secondary mt-1">
+                      Porsi Anda:{" "}
+                      <span className="text-danger fw-bold tabular-nums">
+                        {formatRupiah(b.splitAmount)}
+                      </span>
+                      {b.dueDate && (
+                        <span className="ms-2">· Jatuh tempo {formatDateIndo(b.dueDate)}</span>
+                      )}
                     </div>
-                  ))}
+                  </div>
+                  <ActionButton
+                    variant="primary"
+                    size="sm"
+                    className="kk-btn-compact flex-shrink-0"
+                    leftIcon={<IconUpload size={15} />}
+                    onClick={() =>
+                      setSelectedUploadItem({
+                        id: b.billItemId,
+                        expenseTitle: b.expenseTitle,
+                        splitAmount: b.splitAmount,
+                      })
+                    }
+                  >
+                    Upload Bukti Bayar
+                  </ActionButton>
                 </div>
-              </div>
-
-              <div className="small text-muted mt-3">
-                👉 Silakan lakukan transfer ke rekening tujuan kas di bawah, lalu klik tombol <strong>Upload Bukti Bayar</strong> di atas.
-              </div>
+              ))}
             </div>
           </div>
-        </div>
+        </SurfaceCard>
       )}
 
-      {/* 2. Kondisi: Menunggu verifikasi koordinator */}
+      {/* 2. Menunggu verifikasi koordinator */}
       {waitingBills.length > 0 && (
-        <div className="alert alert-warning bg-warning-lt border-warning shadow-sm mb-4 p-4 rounded-3" role="alert">
-          <div className="d-flex align-items-start gap-3">
-            <div className="avatar avatar-md bg-warning text-white rounded-circle flex-shrink-0">
-              <IconClock size={24} />
+        <SurfaceCard elevation="flat" accentTop="warning" padding="md">
+          <div className="d-flex align-items-start justify-content-between flex-wrap gap-2 mb-2">
+            <div className="d-flex align-items-center gap-2">
+              <IconClock size={20} className="text-warning flex-shrink-0" />
+              <h2 className="h4 fw-bold text-dark m-0">Menunggu Verifikasi Koordinator</h2>
             </div>
-            <div className="w-100">
-              <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1">
-                <h3 className="alert-title fw-bold text-warning-emphasis m-0 fs-3">
-                  Bukti Pembayaran Menunggu Verifikasi
-                </h3>
-                <span className="badge bg-warning text-dark px-3 py-1 fs-5 fw-bold">
-                  {waitingBills.length} Menunggu Approval
-                </span>
-              </div>
-
-              <p className="mb-0 text-dark fs-4">
-                Bukti transfer kamu sebesar <strong>{formatRupiah(totalWaitingAmount)}</strong> untuk{" "}
-                <em>{waitingBills.map((b) => b.expenseTitle).join(", ")}</em> sudah terkirim ke sistem dan sedang menunggu konfirmasi koordinator kos.
-              </p>
-            </div>
+            <StatusBadge tone="warning">{waitingBills.length} Menunggu Approval</StatusBadge>
           </div>
-        </div>
+          <p className="m-0 text-secondary small">
+            Bukti transfer Anda sebesar{" "}
+            <strong className="text-dark tabular-nums">{formatRupiah(totalWaitingAmount)}</strong> untuk{" "}
+            {waitingBills.map((b) => b.expenseTitle).join(", ")} telah dikirim dan menunggu persetujuan koordinator kos.
+          </p>
+        </SurfaceCard>
       )}
 
-      {/* 3. Kondisi: Semua lunas */}
+      {/* 3. Semua lunas (Tenang, non-dekoratif) */}
       {pendingBills.length === 0 && waitingBills.length === 0 && paidBills.length > 0 && (
-        <div className="alert alert-success bg-green-lt border-success shadow-sm mb-4 p-4 rounded-3" role="alert">
-          <div className="d-flex align-items-center gap-3">
-            <div className="avatar avatar-md bg-success text-white rounded-circle flex-shrink-0">
-              <IconCheck size={24} />
+        <SurfaceCard elevation="subtle" padding="sm">
+          <div className="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div className="d-flex align-items-center gap-2">
+              <IconCheck size={18} className="text-teal flex-shrink-0" />
+              <span className="small text-dark">
+                Seluruh <strong>{paidBills.length}</strong> kewajiban patungan Anda telah berstatus lunas.
+              </span>
             </div>
-            <div>
-              <h3 className="alert-title fw-bold text-success m-0 fs-3 d-flex align-items-center gap-2">
-                <span>Semua Tagihan Kamu Sudah Lunas!</span>
-                <IconSparkles size={18} />
-              </h3>
-              <p className="mb-0 text-dark small mt-1">
-                Terima kasih, <strong>{userName}</strong>! Kamu sudah menyelesaikan seluruh {paidBills.length} kewajiban kas bersama bulan ini. Keuangan kamar kos tetap tertib dan transparan.
-              </p>
-            </div>
+            <StatusBadge tone="success" icon={<IconCheck size={13} />}>
+              Semua Lunas
+            </StatusBadge>
           </div>
-        </div>
+        </SurfaceCard>
       )}
 
-      {/* 4. Kondisi: Belum ada tagihan sama sekali */}
+      {/* 4. Belum ada tagihan sama sekali */}
       {bills.length === 0 && (
-        <div className="alert alert-info bg-azure-lt border-info shadow-sm mb-4 p-3 rounded-3" role="alert">
-          <div className="d-flex align-items-center gap-2 text-dark">
-            <IconInfoCircle size={20} className="text-azure flex-shrink-0" />
-            <span className="small">
-              Saat ini belum ada pengeluaran bersama yang dibagikan untuk kamar kos Anda.
-            </span>
+        <SurfaceCard elevation="subtle" padding="sm">
+          <div className="d-flex align-items-center gap-2 text-secondary small">
+            <IconInfoCircle size={18} className="flex-shrink-0" />
+            <span>Saat ini belum ada pengeluaran bersama yang dibagikan untuk kamar kos Anda.</span>
           </div>
-        </div>
+        </SurfaceCard>
       )}
     </>
   );
