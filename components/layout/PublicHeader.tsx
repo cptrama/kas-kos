@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import BrandLogo from "@/components/BrandLogo";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const NAV_ITEMS = [
   { href: "#fitur", label: "Fitur Utama" },
@@ -39,6 +40,7 @@ export default function PublicHeader() {
             </nav>
 
             <div className="d-flex align-items-center gap-2">
+              <ThemeToggle />
               <Link href="/login" className="btn btn-outline-secondary kk-btn kk-btn-compact">
                 Masuk
               </Link>
