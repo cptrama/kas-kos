@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
 import AuthRedirectDetector from "@/components/AuthRedirectDetector";
+import PublicHeader from "@/components/layout/PublicHeader";
 import {
   IconBolt,
   IconWifi,
@@ -25,40 +26,11 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="page bg-white" data-bs-theme="light">
+    <div className="page bg-white d-flex flex-column min-vh-100" data-bs-theme="light">
       <AuthRedirectDetector />
-      {/* Top Navigation */}
-      <header className="navbar navbar-expand-md navbar-light sticky-top bg-white border-bottom shadow-xs">
-        <div className="container-xl">
-          <BrandLogo href="/" size={44} />
+      <PublicHeader />
 
-          <div className="d-none d-md-flex align-items-center gap-4 mx-auto">
-            <a href="#fitur" className="text-secondary text-decoration-none fw-medium hover-teal">
-              Fitur Utama
-            </a>
-            <a href="#cara-kerja" className="text-secondary text-decoration-none fw-medium hover-teal">
-              Cara Kerja
-            </a>
-            <a href="#komparasi" className="text-secondary text-decoration-none fw-medium hover-teal">
-              Perbandingan
-            </a>
-            <a href="#faq" className="text-secondary text-decoration-none fw-medium hover-teal">
-              FAQ
-            </a>
-          </div>
-
-          <div className="navbar-nav flex-row order-md-last align-items-center gap-2">
-            <Link href="/login" className="btn btn-outline-secondary px-3">
-              Masuk
-            </Link>
-            <Link href="/register" className="btn btn-teal px-3 shadow-sm d-flex align-items-center gap-1">
-              <span>Daftar Gratis</span>
-              <IconArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </header>
-
+      <main id="main-content" className="flex-grow-1 min-w-0">
       {/* Hero Section */}
       <section className="py-6 bg-light border-bottom position-relative overflow-hidden">
         <div className="container-xl text-center py-4">
@@ -609,6 +581,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* Footer */}
       <footer className="footer bg-dark text-white py-5">

@@ -31,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={inter.variable}>
-      <body className={`${inter.className} antialiased bg-light`}>
+      <body className={`${inter.className} antialiased`}>
         <GlobalToast />
         {children}
       </body>

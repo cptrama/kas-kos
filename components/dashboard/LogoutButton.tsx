@@ -26,18 +26,19 @@ export default function LogoutButton() {
       type="button"
       onClick={handleLogout}
       disabled={isLoggingOut}
-      className="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 shadow-xs"
+      className="btn btn-outline-danger kk-btn kk-btn-compact d-inline-flex align-items-center gap-1"
       title="Keluar dari akun Anda"
+      aria-label="Keluar dari akun"
     >
       {isLoggingOut ? (
         <>
           <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true" />
-          <span className="d-none d-md-inline">Keluar...</span>
+          <span className="d-none d-sm-inline">Keluar...</span>
         </>
       ) : (
         <>
           <IconLogout size={16} />
-          <span className="d-none d-md-inline">Keluar</span>
+          <span className="d-none d-sm-inline">Keluar</span>
         </>
       )}
     </button>

@@ -327,13 +327,65 @@ body.bg-light {
   font-size: var(--kk-text-base);
 }
 
+.kk-btn-compact {
+  min-height: 40px;
+  padding: 0.375rem 0.75rem;
+  font-size: var(--kk-text-sm);
+  border-radius: var(--kk-radius-md);
+}
+
+.kk-icon-btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--kk-radius-md);
+  border: 1px solid var(--kk-border);
+  background-color: transparent;
+  color: var(--kk-text-secondary);
+}
+
+.kk-icon-btn:hover {
+  background-color: var(--kk-bg-subtle);
+  color: var(--kk-text);
+}
+
+/* Global App Shell Header & Footer */
+.kk-app-header {
+  background-color: var(--kk-bg-surface);
+  border-bottom: 1px solid var(--kk-border);
+  z-index: 1030;
+}
+
+.kk-app-footer {
+  background-color: var(--kk-bg-surface);
+  border-top: 1px solid var(--kk-border);
+  color: var(--kk-text-muted);
+  font-size: var(--kk-text-xs);
+}
+
+.kk-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--kk-radius-md);
+}
+
 /* Navigation Link Style */
 .kk-nav-link {
   color: var(--kk-text-secondary);
   text-decoration: none;
+  font-size: var(--kk-text-sm);
   font-weight: 500;
-  padding: 0.45rem 0.75rem;
+  min-height: 40px;
+  padding: 0.45rem 0.8rem;
   border-radius: var(--kk-radius-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   transition: color var(--kk-duration-fast) ease, background-color var(--kk-duration-fast) ease;
 }
 
@@ -343,9 +395,40 @@ body.bg-light {
 }
 
 .kk-nav-link.is-active {
-  color: var(--kk-brand-text);
+  color: var(--kk-brand-subtle-text);
   background-color: var(--kk-brand-subtle);
   font-weight: 600;
+}
+
+/* Jaga halaman publik dengan tema light tetap bersih walau tema global gelap */
+.page[data-bs-theme="light"] {
+  --kk-bg-canvas: #f6f8fa;
+  --kk-bg-surface: #ffffff;
+  --kk-bg-subtle: #f1f5f9;
+  --kk-border: #e2e8f0;
+  --kk-text: #0f172a;
+  --kk-text-secondary: #475569;
+  --kk-text-muted: #526075;
+  color: #0f172a;
+}
+
+.page[data-bs-theme="light"] .bg-white {
+  background-color: #ffffff !important;
+  color: #0f172a;
+}
+
+.page[data-bs-theme="light"] .bg-light {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.page[data-bs-theme="light"] .text-dark {
+  color: #0f172a !important;
+}
+
+.page[data-bs-theme="light"] .text-secondary,
+.page[data-bs-theme="light"] .text-muted {
+  color: #475569 !important;
 }
 
 /* Skip link for keyboard accessibility */

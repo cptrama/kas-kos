@@ -220,11 +220,11 @@ export default function SuperAdminWorkspace({
         className={`col-12 ${sidebarCollapsed ? "col-lg-auto" : "col-lg-3"}`}
         aria-label="Sidebar Panel Super Admin"
       >
-        <div className="card p-3">
+        <div className="kk-surface p-3">
           <div className="d-flex align-items-center justify-content-between mb-2">
             {!sidebarCollapsed && (
-              <span className="text-secondary fw-bold text-uppercase" style={{ fontSize: "11px", letterSpacing: "0.06em" }}>
-                Menu Operasional
+              <span className="text-secondary fw-semibold small">
+                Menu operasional
               </span>
             )}
             <button

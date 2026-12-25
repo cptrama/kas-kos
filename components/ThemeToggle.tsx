@@ -39,7 +39,12 @@ export default function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <button className="btn btn-icon btn-ghost-secondary rounded-circle" disabled aria-label="Ganti Tema">
+      <button
+        type="button"
+        className="btn btn-ghost-secondary kk-icon-btn"
+        disabled
+        aria-label="Ganti Tema"
+      >
         <IconSun size={18} />
       </button>
     );
@@ -47,20 +52,25 @@ export default function ThemeToggle() {
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="btn btn-icon btn-ghost-secondary rounded-circle"
+      className="btn btn-ghost-secondary kk-icon-btn"
       style={
         theme === "dark"
-          ? { backgroundColor: "rgba(255, 212, 59, 0.14)", borderColor: "rgba(255, 212, 59, 0.25)" }
+          ? {
+              backgroundColor: "rgba(255, 212, 59, 0.14)",
+              borderColor: "rgba(255, 212, 59, 0.3)",
+            }
           : undefined
       }
+      aria-pressed={theme === "dark"}
       title={theme === "light" ? "Aktifkan Mode Gelap (Dark Mode)" : "Aktifkan Mode Terang (Light Mode)"}
-      aria-label="Toggle theme"
+      aria-label={theme === "light" ? "Aktifkan Mode Gelap" : "Aktifkan Mode Terang"}
     >
       {theme === "light" ? (
-        <IconMoon size={19} className="text-secondary" />
+        <IconMoon size={18} className="text-secondary" />
       ) : (
-        <IconSun size={19} style={{ color: "#ffd43b" }} />
+        <IconSun size={18} style={{ color: "#ffd43b" }} />
       )}
     </button>
   );
