@@ -21,7 +21,6 @@ export default async function AdminLayout({
     <AppShell
       brandHref="/admin"
       currentArea="admin"
-      isSuperAdmin={true}
       userName={profile.full_name || "Super Admin"}
       userSubtitle="Administrator Platform"
       footerText="Panel Monitoring Super Admin"

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
 import {
   SuperAdminOverviewData,
   AdminGroupRow,
@@ -20,7 +19,6 @@ import {
   IconLayoutDashboard,
   IconBuildingCommunity,
   IconUsers,
-  IconArrowLeft,
   IconSearch,
   IconTrash,
   IconShield,
@@ -284,18 +282,6 @@ export default function SuperAdminWorkspace({
                 <span className="small fw-semibold text-secondary tabular-nums">{users.length}</span>
               )}
             </button>
-
-            {!sidebarCollapsed && <div className="d-none d-lg-block border-top my-2" />}
-            <Link
-              href="/dashboard"
-              className="admin-nav-btn flex-shrink-0 d-none d-lg-flex"
-              title="Kembali ke Dashboard Kos"
-            >
-              <span className="d-flex align-items-center gap-2">
-                <IconArrowLeft size={18} />
-                {!sidebarCollapsed && <span>Dashboard Kos</span>}
-              </span>
-            </Link>
           </nav>
         </div>
       </aside>
@@ -306,11 +292,6 @@ export default function SuperAdminWorkspace({
         <section className="mb-4" aria-labelledby="admin-module-heading">
           <nav aria-label="Breadcrumb" className="mb-2">
             <ol className="breadcrumb breadcrumb-arrows m-0 small align-items-center">
-              <li className="breadcrumb-item d-inline-flex align-items-center">
-                <Link href="/dashboard" className="text-decoration-none text-secondary">
-                  Beranda
-                </Link>
-              </li>
               <li className="breadcrumb-item d-inline-flex align-items-center">
                 <button
                   type="button"

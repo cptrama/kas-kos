@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getCurrentUserProfile } from "@/app/actions/auth";
 import { getUserGroups, getGroupMembers } from "@/app/actions/group";
 import { getGroupFinancialStats, getGroupExpenses } from "@/app/actions/expense";
@@ -23,6 +24,12 @@ interface DashboardPageProps {
 
 export default async function DashboardPage({ searchParams }: DashboardPageProps) {
   const profile = await getCurrentUserProfile();
+  if (!profile) {
+    redirect("/login");
+  }
+  if (profile.role === "super_admin") {
+    redirect("/admin");
+  }
   const userGroups = await getUserGroups();
 
   // Pilih grup berdasarkan query ?group=<id> atau fallback ke grup pertama

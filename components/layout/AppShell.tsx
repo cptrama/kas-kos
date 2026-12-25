@@ -17,7 +17,6 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 interface AppShellProps {
   brandHref: string;
   currentArea: "dashboard" | "admin";
-  isSuperAdmin: boolean;
   userName: string;
   userSubtitle: string;
   footerText: string;
@@ -26,12 +25,11 @@ interface AppShellProps {
 
 /**
  * Kerangka layout utama terautentikasi untuk Dashboard Kos & Panel Super Admin.
- * Menjamin konsistensi header, navigasi responsif, footer, dan aksesibilitas keyboard.
+ * Setiap role terisolasi pada area kerjanya masing-masing (penghuni di /dashboard, Super Admin di /admin).
  */
 export default function AppShell({
   brandHref,
   currentArea,
-  isSuperAdmin,
   userName,
   userSubtitle,
   footerText,
@@ -60,28 +58,6 @@ export default function AppShell({
                 >
                   Super Admin
                 </StatusBadge>
-              )}
-
-              {/* Navigasi Desktop */}
-              {isSuperAdmin && (
-                <nav aria-label="Navigasi Area Utama" className="d-none d-md-flex align-items-center gap-1 ms-2">
-                  <Link
-                    href="/dashboard"
-                    className={`kk-nav-link ${currentArea === "dashboard" ? "is-active" : ""}`}
-                    aria-current={currentArea === "dashboard" ? "page" : undefined}
-                  >
-                    <IconLayoutDashboard size={17} />
-                    <span>Dashboard Kos</span>
-                  </Link>
-                  <Link
-                    href="/admin"
-                    className={`kk-nav-link ${currentArea === "admin" ? "is-active" : ""}`}
-                    aria-current={currentArea === "admin" ? "page" : undefined}
-                  >
-                    <IconShieldCheck size={17} />
-                    <span>Super Admin</span>
-                  </Link>
-                </nav>
               )}
             </div>
 
@@ -146,27 +122,27 @@ export default function AppShell({
               </div>
 
               <nav aria-label="Menu Mobile" className="d-flex flex-column gap-1 pt-1">
-                <Link
-                  href="/dashboard"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`kk-nav-link w-100 ${currentArea === "dashboard" ? "is-active" : ""}`}
-                  style={{ minHeight: "44px" }}
-                  aria-current={currentArea === "dashboard" ? "page" : undefined}
-                >
-                  <IconLayoutDashboard size={18} />
-                  <span>Dashboard Kos</span>
-                </Link>
-
-                {isSuperAdmin && (
+                {currentArea === "admin" ? (
                   <Link
                     href="/admin"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`kk-nav-link w-100 ${currentArea === "admin" ? "is-active" : ""}`}
+                    className="kk-nav-link w-100 is-active"
                     style={{ minHeight: "44px" }}
-                    aria-current={currentArea === "admin" ? "page" : undefined}
+                    aria-current="page"
                   >
                     <IconShieldCheck size={18} />
                     <span>Panel Super Admin</span>
+                  </Link>
+                ) : (
+                  <Link
+                    href="/dashboard"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="kk-nav-link w-100 is-active"
+                    style={{ minHeight: "44px" }}
+                    aria-current="page"
+                  >
+                    <IconLayoutDashboard size={18} />
+                    <span>Dashboard Kos</span>
                   </Link>
                 )}
               </nav>

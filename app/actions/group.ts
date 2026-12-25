@@ -10,6 +10,15 @@ export interface GroupResponse {
   groupId?: string;
 }
 
+async function isPlatformSuperAdmin(supabase: any, userId: string): Promise<boolean> {
+  const { data } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", userId)
+    .single();
+  return data?.role === "super_admin";
+}
+
 /**
  * Helper untuk membuat kode invite 6 karakter acak yang mudah dibaca
  */
@@ -43,6 +52,13 @@ export async function createGroupAction(formData: FormData): Promise<GroupRespon
 
   if (!user) {
     return { success: false, error: "Sesi telah berakhir. Silakan login kembali." };
+  }
+
+  if (await isPlatformSuperAdmin(supabase, user.id)) {
+    return {
+      success: false,
+      error: "Akun Super Admin hanya mengelola platform dan tidak dapat membuat grup kos.",
+    };
   }
 
   // Generate kode unik 6 karakter
@@ -123,6 +139,13 @@ export async function joinGroupByCodeAction(formData: FormData): Promise<GroupRe
 
   if (!user) {
     return { success: false, error: "Silakan masuk akun terlebih dahulu." };
+  }
+
+  if (await isPlatformSuperAdmin(supabase, user.id)) {
+    return {
+      success: false,
+      error: "Akun Super Admin hanya mengelola platform dan tidak dapat bergabung ke grup kos.",
+    };
   }
 
   // 1. Cari grup berdasarkan invite_code
@@ -256,10 +279,24 @@ export async function getUserGroups() {
 }
 
 /**
- * Query: Mengambil daftar anggota dalam satu grup
+ * Query: Mengambil daftar anggota dalam satu grup (hanya untuk anggota grup bersangkutan)
  */
 export async function getGroupMembers(groupId: string) {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) return [];
+
+  const { data: membership } = await supabase
+    .from("group_members")
+    .select("id")
+    .eq("group_id", groupId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (!membership) return [];
 
   const { data, error } = await supabase
     .from("group_members")

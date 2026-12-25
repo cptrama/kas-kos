@@ -65,14 +65,20 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Jika sudah login dan membuka halaman login/register, arahkan ke dashboard
+  // Jika sudah login dan membuka halaman login/register, arahkan sesuai role (admin -> /admin, user -> /dashboard)
   // Kecuali jika ada parameter confirmed=true (konfirmasi email), biarkan pengguna di halaman login
   if (user && (request.nextUrl.pathname === "/login" || request.nextUrl.pathname === "/register")) {
     if (request.nextUrl.searchParams.get("confirmed") === "true") {
       return response;
     }
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .single();
+
     const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
+    url.pathname = profile?.role === "super_admin" ? "/admin" : "/dashboard";
     return NextResponse.redirect(url);
   }
 

@@ -61,16 +61,34 @@ export interface GroupFinancialStats {
 }
 
 /**
- * Helper internal: Validasi apakah pengguna adalah admin/koordinator grup kos
+ * Helper internal: Validasi bahwa pengguna adalah anggota aktif grup (dan bukan Super Admin platform)
  */
-async function verifyGroupAdmin(supabase: any, groupId: string, userId: string): Promise<boolean> {
+async function verifyGroupMember(supabase: any, groupId: string, userId: string): Promise<boolean> {
   const { data: member } = await supabase
     .from("group_members")
-    .select("role")
+    .select("id")
     .eq("group_id", groupId)
     .eq("user_id", userId)
-    .single();
+    .maybeSingle();
 
+  return Boolean(member);
+}
+
+/**
+ * Helper internal: Validasi apakah pengguna adalah admin/koordinator grup kos (non-Super Admin)
+ */
+async function verifyGroupAdmin(supabase: any, groupId: string, userId: string): Promise<boolean> {
+  const [{ data: profile }, { data: member }] = await Promise.all([
+    supabase.from("profiles").select("role").eq("id", userId).single(),
+    supabase
+      .from("group_members")
+      .select("role")
+      .eq("group_id", groupId)
+      .eq("user_id", userId)
+      .maybeSingle(),
+  ]);
+
+  if (profile?.role === "super_admin") return false;
   return member?.role === "admin_grup";
 }
 
@@ -455,6 +473,13 @@ export async function rejectPaymentAction(formData: FormData): Promise<ExpenseRe
  */
 export async function getGroupExpenses(groupId: string): Promise<ExpenseWithItems[]> {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) return [];
+  const isMember = await verifyGroupMember(supabase, groupId, user.id);
+  if (!isMember) return [];
 
   let { data, error }: { data: any; error: any } = await supabase
     .from("expenses")
@@ -727,6 +752,19 @@ export async function uploadExpenseReceiptAction(formData: FormData): Promise<Ex
  */
 export async function getGroupFinancialStats(groupId: string): Promise<GroupFinancialStats> {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user || !(await verifyGroupMember(supabase, groupId, user.id))) {
+    return {
+      totalCollected: 0,
+      totalPending: 0,
+      totalExpenses: 0,
+      expensesCount: 0,
+      activeMembersCount: 0,
+    };
+  }
 
   // 1. Ambil jumlah anggota aktif dalam grup
   const { count: memberCount } = await supabase
@@ -824,10 +862,10 @@ export async function uploadPaymentProofAction(formData: FormData): Promise<Expe
     return { success: false, error: "Sesi telah berakhir. Silakan login kembali." };
   }
 
-  // Cek apakah bill_item ini milik user yang sedang login
+  // Cek apakah bill_item ini milik user yang sedang login & belum lunas
   const { data: billItem, error: fetchErr } = await supabase
     .from("bill_items")
-    .select("id, user_id, split_amount")
+    .select("id, user_id, split_amount, status")
     .eq("id", billItemId)
     .single();
 
@@ -837,6 +875,10 @@ export async function uploadPaymentProofAction(formData: FormData): Promise<Expe
 
   if (billItem.user_id !== user.id) {
     return { success: false, error: "Anda hanya dapat mengunggah bukti bayar untuk tagihan milik Anda sendiri." };
+  }
+
+  if (billItem.status === "paid") {
+    return { success: false, error: "Tagihan ini sudah berstatus lunas." };
   }
 
   // Buat nama berkas unik
