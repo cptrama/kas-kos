@@ -251,12 +251,15 @@ body.bg-light {
   border: 1px solid var(--kk-border);
   border-radius: var(--kk-radius-lg);
   color: var(--kk-text);
-  transition: border-color var(--kk-duration-fast) ease, box-shadow var(--kk-duration-fast) ease;
+  transition: transform var(--kk-duration-base) var(--kk-ease-out),
+    border-color var(--kk-duration-fast) ease,
+    box-shadow var(--kk-duration-base) var(--kk-ease-out);
 }
 
 .kk-surface-interactive:hover {
+  transform: translateY(-2px);
   border-color: var(--kk-border-strong);
-  box-shadow: var(--kk-shadow-sm);
+  box-shadow: var(--kk-shadow-md);
 }
 
 /* Accessible Rectangular Status Badge (Tanpa kapsul/pill & tanpa dot dekoratif) */
@@ -311,8 +314,21 @@ body.bg-light {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  transition: background-color var(--kk-duration-fast) ease, border-color var(--kk-duration-fast) ease,
-    color var(--kk-duration-fast) ease, transform var(--kk-duration-fast) ease;
+  transition: background-color var(--kk-duration-fast) ease,
+    border-color var(--kk-duration-fast) ease,
+    color var(--kk-duration-fast) ease,
+    box-shadow var(--kk-duration-fast) ease,
+    transform var(--kk-duration-fast) var(--kk-ease-out);
+}
+
+.kk-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--kk-shadow-sm);
+}
+
+.kk-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+  box-shadow: none;
 }
 
 .kk-btn-md {
@@ -345,11 +361,17 @@ body.bg-light {
   border: 1px solid var(--kk-border);
   background-color: transparent;
   color: var(--kk-text-secondary);
+  transition: background-color var(--kk-duration-fast) ease,
+    border-color var(--kk-duration-fast) ease,
+    color var(--kk-duration-fast) ease,
+    transform var(--kk-duration-fast) var(--kk-ease-out);
 }
 
 .kk-icon-btn:hover {
   background-color: var(--kk-bg-subtle);
+  border-color: var(--kk-border-strong);
   color: var(--kk-text);
+  transform: translateY(-1px);
 }
 
 /* Global App Shell Header & Footer */
@@ -879,6 +901,20 @@ section[id] {
 }
 
 /* FAQ Accordion Disclosure */
+.kk-faq-item {
+  transition: border-color var(--kk-duration-fast) ease, box-shadow var(--kk-duration-fast) ease;
+}
+
+.kk-faq-item:hover {
+  border-color: var(--kk-border-strong);
+  box-shadow: var(--kk-shadow-xs);
+}
+
+.kk-faq-item[open] {
+  border-color: var(--kk-success-border);
+  box-shadow: var(--kk-shadow-sm);
+}
+
 .kk-faq-item summary {
   list-style: none;
   cursor: pointer;
@@ -889,15 +925,125 @@ section[id] {
 }
 
 .kk-faq-chevron {
-  transition: transform 160ms ease-out;
+  transition: transform 200ms var(--kk-ease-out), color var(--kk-duration-fast) ease;
+}
+
+.kk-faq-item:hover .kk-faq-chevron {
+  color: var(--kk-text) !important;
 }
 
 .kk-faq-item[open] .kk-faq-chevron {
   transform: rotate(180deg);
+  color: var(--kk-brand-text) !important;
 }
 
 .kk-faq-item[open] .kk-faq-answer {
   animation: kkPanelReveal 180ms var(--kk-ease-out);
+}
+
+/* Purposeful Interactive Micro-Motions */
+@keyframes kkHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kk-hero-enter {
+  animation: kkHeroEnter 380ms var(--kk-ease-out);
+}
+
+.kk-step-interactive:hover {
+  border-color: var(--kk-success-border);
+}
+
+.kk-step-badge {
+  transition: transform var(--kk-duration-fast) var(--kk-ease-out);
+}
+
+.kk-step-interactive:hover .kk-step-badge {
+  transform: scale(1.08);
+}
+
+.kk-cat-item {
+  border-radius: var(--kk-radius-md);
+  padding-inline: 0.5rem;
+  border: 1px solid transparent;
+  transition: background-color var(--kk-duration-fast) ease,
+    border-color var(--kk-duration-fast) ease,
+    transform var(--kk-duration-fast) var(--kk-ease-out);
+}
+
+.kk-cat-item:hover {
+  background-color: var(--kk-bg-surface);
+  border-color: var(--kk-border);
+  transform: translateY(-1px);
+}
+
+.kk-cat-item .kk-cat-icon {
+  transition: transform var(--kk-duration-fast) var(--kk-ease-out);
+}
+
+.kk-cat-item:hover .kk-cat-icon {
+  transform: scale(1.12);
+}
+
+.kk-compare-item {
+  transition: transform var(--kk-duration-fast) var(--kk-ease-out);
+}
+
+.kk-compare-item:hover {
+  transform: translateX(3px);
+}
+
+.kk-interactive-chip {
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--kk-duration-fast) var(--kk-ease-out),
+    box-shadow var(--kk-duration-fast) ease,
+    border-color var(--kk-duration-fast) ease,
+    background-color var(--kk-duration-fast) ease;
+}
+
+.kk-interactive-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--kk-shadow-xs);
+  border-color: var(--kk-border-strong);
+}
+
+.kk-interactive-chip:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.kk-link-hover {
+  position: relative;
+  display: inline-block;
+  transition: color var(--kk-duration-fast) ease;
+}
+
+.kk-link-hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--kk-brand-text);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--kk-ease-out);
+}
+
+.kk-link-hover:hover {
+  color: var(--kk-brand-text) !important;
+}
+
+.kk-link-hover:hover::after {
+  transform: scaleX(1);
 }
 
 /* Skeleton Loader */
@@ -925,7 +1071,16 @@ section[id] {
   .kk-nav-link,
   .kk-surface-interactive,
   .kk-progress-animated,
+  .kk-faq-item,
   .kk-faq-chevron,
+  .kk-hero-enter,
+  .kk-step-badge,
+  .kk-cat-item,
+  .kk-cat-icon,
+  .kk-compare-item,
+  .kk-interactive-chip,
+  .kk-link-hover,
+  .kk-link-hover::after,
   .admin-nav-btn,
   .kaskos-skeleton,
   .kk-modal-backdrop,
@@ -936,7 +1091,16 @@ section[id] {
     animation: none !important;
   }
   .btn:active:not(:disabled),
+  .kk-btn:hover:not(:disabled),
   .kk-btn:active:not(:disabled),
+  .kk-icon-btn:hover,
+  .kk-surface-interactive:hover,
+  .kk-step-interactive:hover .kk-step-badge,
+  .kk-cat-item:hover,
+  .kk-cat-item:hover .kk-cat-icon,
+  .kk-compare-item:hover,
+  .kk-interactive-chip:hover,
+  .kk-interactive-chip:active,
   .admin-nav-btn:active:not(:disabled) {
     transform: none !important;
   }

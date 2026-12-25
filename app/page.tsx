@@ -144,9 +144,9 @@ export default function HomePage() {
                   {WORKFLOW_STEPS.map((item) => (
                     <div
                       key={item.step}
-                      className="kk-surface p-3 p-sm-4 d-flex align-items-start gap-3"
+                      className="kk-surface-interactive kk-step-interactive p-3 p-sm-4 d-flex align-items-start gap-3"
                     >
-                      <span className="font-monospace fw-bold text-teal fs-3 flex-shrink-0 tabular-nums">
+                      <span className="font-monospace fw-bold text-teal fs-3 flex-shrink-0 tabular-nums kk-step-badge">
                         {item.step}
                       </span>
                       <div>
@@ -176,7 +176,7 @@ export default function HomePage() {
 
             <div className="row g-4 mb-4">
               <div className="col-md-6">
-                <SurfaceCard elevation="elevated" padding="md" className="h-100">
+                <SurfaceCard elevation="elevated" padding="md" className="h-100 kk-surface-interactive">
                   <div className="d-flex align-items-center gap-2 text-teal fw-semibold small mb-2">
                     <IconReceipt2 size={18} />
                     <span>Pembagian Otomatis &amp; Status Real-Time</span>
@@ -193,7 +193,7 @@ export default function HomePage() {
               </div>
 
               <div className="col-md-6">
-                <SurfaceCard elevation="elevated" padding="md" className="h-100">
+                <SurfaceCard elevation="elevated" padding="md" className="h-100 kk-surface-interactive">
                   <div className="d-flex align-items-center gap-2 text-teal fw-semibold small mb-2">
                     <IconShieldCheck size={18} />
                     <span>Transparansi Bukti Pembelian Kas</span>
@@ -239,8 +239,8 @@ export default function HomePage() {
                       const CatIcon = cat.icon;
                       return (
                         <div key={cat.label} className="col-6 col-sm-4">
-                          <div className="d-flex align-items-center gap-2 small text-dark py-1">
-                            <CatIcon size={16} className={`${cat.color} flex-shrink-0`} />
+                          <div className="kk-cat-item d-flex align-items-center gap-2 small text-dark py-2">
+                            <CatIcon size={16} className={`${cat.color} flex-shrink-0 kk-cat-icon`} />
                             <span>{cat.label}</span>
                           </div>
                         </div>
@@ -267,18 +267,18 @@ export default function HomePage() {
 
             <div className="row g-4">
               <div className="col-md-6">
-                <SurfaceCard elevation="flat" padding="md" className="h-100">
+                <SurfaceCard elevation="flat" padding="md" className="h-100 kk-surface-interactive">
                   <h3 className="h4 fw-bold text-danger mb-3">Catatan Manual &amp; Grup Chat</h3>
                   <ul className="list-unstyled d-flex flex-column gap-3 m-0 small text-secondary">
-                    <li className="d-flex align-items-start gap-2">
+                    <li className="kk-compare-item d-flex align-items-start gap-2">
                       <IconX size={17} className="text-danger flex-shrink-0 mt-1" />
                       <span>Bendahara merasa canggung saat harus menagih berulang kali di grup pesan.</span>
                     </li>
-                    <li className="d-flex align-items-start gap-2">
+                    <li className="kk-compare-item d-flex align-items-start gap-2">
                       <IconX size={17} className="text-danger flex-shrink-0 mt-1" />
                       <span>Screenshot bukti transfer mudah tenggelam tertumpuk obrolan harian.</span>
                     </li>
-                    <li className="d-flex align-items-start gap-2">
+                    <li className="kk-compare-item d-flex align-items-start gap-2">
                       <IconX size={17} className="text-danger flex-shrink-0 mt-1" />
                       <span>Pembagian manual rawan salah hitung atau lupa mencatat siapa yang sudah bayar.</span>
                     </li>
@@ -287,18 +287,18 @@ export default function HomePage() {
               </div>
 
               <div className="col-md-6">
-                <SurfaceCard elevation="flat" accentTop="brand" padding="md" className="h-100">
+                <SurfaceCard elevation="flat" accentTop="brand" padding="md" className="h-100 kk-surface-interactive">
                   <h3 className="h4 fw-bold text-teal mb-3">Workspace KasKos</h3>
                   <ul className="list-unstyled d-flex flex-column gap-3 m-0 small text-dark">
-                    <li className="d-flex align-items-start gap-2">
+                    <li className="kk-compare-item d-flex align-items-start gap-2">
                       <IconCheck size={17} className="text-teal flex-shrink-0 mt-1" />
                       <span>Status tagihan pribadi tampil objektif begitu penghuni membuka dashboard.</span>
                     </li>
-                    <li className="d-flex align-items-start gap-2">
+                    <li className="kk-compare-item d-flex align-items-start gap-2">
                       <IconCheck size={17} className="text-teal flex-shrink-0 mt-1" />
                       <span>Bukti transfer anggota dan struk belanja koordinator tersimpan di tiap item pengeluaran.</span>
                     </li>
-                    <li className="d-flex align-items-start gap-2">
+                    <li className="kk-compare-item d-flex align-items-start gap-2">
                       <IconCheck size={17} className="text-teal flex-shrink-0 mt-1" />
                       <span>Porsi tagihan dibagi otomatis ke seluruh anggota aktif dan progres pelunasan terpantau jelas.</span>
                     </li>
@@ -357,16 +357,16 @@ export default function HomePage() {
           </div>
 
           <div className="d-flex align-items-center gap-3 flex-wrap justify-content-center">
-            <a href="#cara-kerja" className="text-secondary text-decoration-none">
+            <a href="#cara-kerja" className="text-secondary text-decoration-none kk-link-hover">
               Cara Kerja
             </a>
-            <a href="#fitur" className="text-secondary text-decoration-none">
+            <a href="#fitur" className="text-secondary text-decoration-none kk-link-hover">
               Fitur
             </a>
-            <Link href="/login" className="text-secondary text-decoration-none">
+            <Link href="/login" className="text-secondary text-decoration-none kk-link-hover">
               Masuk
             </Link>
-            <Link href="/register" className="text-secondary text-decoration-none">
+            <Link href="/register" className="text-secondary text-decoration-none kk-link-hover">
               Daftar
             </Link>
             <span>&copy; {new Date().getFullYear()} KasKos</span>
