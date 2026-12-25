@@ -1,34 +1,163 @@
 @import "@tabler/core/dist/css/tabler.min.css";
 
-/* Custom theme variables and Tabler foundation for KasKos */
+/* ==============================================================================
+   KASKOS DESIGN SYSTEM TOKENS (PHASE 2)
+   Pedoman lengkap terdokumentasi di DESIGN.md
+   ============================================================================== */
 :root {
+  /* Typography */
   --tblr-font-sans-serif: var(--font-inter), -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --tblr-primary: #0ca678;
-  --tblr-primary-rgb: 12, 166, 120;
+  --kk-font-sans: var(--tblr-font-sans-serif);
+  --kk-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --kk-text-xs: 0.75rem;     /* 12px */
+  --kk-text-sm: 0.875rem;    /* 14px */
+  --kk-text-base: 1rem;      /* 16px */
+  --kk-text-lg: 1.125rem;    /* 18px */
+  --kk-text-xl: 1.25rem;     /* 20px */
+  --kk-text-2xl: 1.5rem;     /* 24px */
+  --kk-text-3xl: 1.875rem;   /* 30px */
+  --kk-text-display: clamp(1.875rem, 3.2vw, 2.75rem);
+
+  /* Spacing Scale (4 / 8 / 12 / 16 / 24 / 32 / 48 / 64) */
+  --kk-space-1: 0.25rem;  /* 4px */
+  --kk-space-2: 0.5rem;   /* 8px */
+  --kk-space-3: 0.75rem;  /* 12px */
+  --kk-space-4: 1rem;     /* 16px */
+  --kk-space-6: 1.5rem;   /* 24px */
+  --kk-space-8: 2rem;     /* 32px */
+  --kk-space-12: 3rem;    /* 48px */
+  --kk-space-16: 4rem;    /* 64px */
+
+  /* Border Radius System (Disiplin, tidak serba pill) */
+  --kk-radius-sm: 6px;    /* badges, compact tags, small controls */
+  --kk-radius-md: 8px;    /* buttons, inputs, nav items */
+  --kk-radius-lg: 12px;   /* cards, panels, alerts */
+  --kk-radius-xl: 16px;   /* modals, focal containers */
+
+  /* Elevation / Shadow System (Hanya penanda elevasi nyata) */
+  --kk-shadow-none: none;
+  --kk-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --kk-shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, 0.07), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
+  --kk-shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.10), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+  --kk-shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.22);
+
+  /* Brand & Accent Colors (Emerald KasKos) */
+  --kk-brand: #0ca678;              /* Brand icon, logo 'Kos', progress & border accent */
+  --kk-brand-fill: #087f5b;         /* WCAG AA (5.00:1 vs #fff) primary button fill */
+  --kk-brand-hover: #066c4d;        /* WCAG AA (6.44:1 vs #fff) hover fill */
+  --kk-brand-text: #087f5b;         /* WCAG AA (5.00:1 vs #fff) accent text */
+  --kk-brand-subtle: #e6f7f1;
+  --kk-brand-subtle-text: #0b7a57;  /* WCAG AA (4.81:1 vs #e6f7f1) */
+  --kk-brand-ring: rgba(8, 127, 91, 0.2);
+
+  /* Tabler Primary Bridge */
+  --tblr-primary: #087f5b;
+  --tblr-primary-rgb: 8, 127, 91;
+
+  /* Light Mode Neutrals */
+  --kk-bg-canvas: #f6f8fa;
+  --kk-bg-surface: #ffffff;
+  --kk-bg-subtle: #f1f5f9;
+  --kk-bg-hover: #e2e8f0;
+  --kk-border: #e2e8f0;
+  --kk-border-strong: #cbd5e1;
+  --kk-text: #0f172a;               /* 16.77:1 vs #f6f8fa */
+  --kk-text-secondary: #475569;     /* 7.58:1 vs #ffffff */
+  --kk-text-muted: #526075;         /* 6.00:1 vs #f6f8fa */
+
+  /* Semantic Status Tokens (Light) */
+  --kk-success-bg: #e6f7f1;
+  --kk-success-text: #0b7a57;
+  --kk-success-border: #96e0c6;
+  --kk-warning-bg: #fff4e6;
+  --kk-warning-text: #8a5300;
+  --kk-warning-border: #ffd8a8;
+  --kk-danger-bg: #fff5f5;
+  --kk-danger-text: #c92a2a;
+  --kk-danger-border: #ffc9c9;
+  --kk-danger-fill: #c92a2a;
+  --kk-info-bg: #e7f5ff;
+  --kk-info-text: #1864ab;
+  --kk-info-border: #a5d8ff;
+
+  /* Motion Timing */
+  --kk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --kk-duration-fast: 150ms;
+  --kk-duration-base: 220ms;
+}
+
+/* Dark Mode Design Tokens */
+[data-bs-theme="dark"],
+.theme-dark {
+  --tblr-body-bg: #0b1120;
+  --tblr-body-color: #f8fafc;
+  --tblr-card-bg: #131d31;
+  --tblr-card-border-color: #26354d;
+  color-scheme: dark;
+
+  --kk-bg-canvas: #0b1120;
+  --kk-bg-surface: #131d31;
+  --kk-bg-subtle: #1b273e;
+  --kk-bg-hover: #24344f;
+  --kk-border: #26354d;
+  --kk-border-strong: #364966;
+  --kk-text: #f8fafc;               /* 18.00:1 vs #0b1120 */
+  --kk-text-secondary: #cbd5e1;     /* 11.34:1 vs #131d31 */
+  --kk-text-muted: #94a3b8;         /* 7.34:1 vs #0b1120 */
+
+  --kk-brand: #20c997;
+  --kk-brand-fill: #087f5b;         /* 5.00:1 vs #fff */
+  --kk-brand-hover: #066c4d;
+  --kk-brand-text: #63e6be;         /* 10.89:1 vs #131d31 */
+  --kk-brand-subtle: #10382e;
+  --kk-brand-subtle-text: #63e6be;  /* 8.35:1 vs #10382e */
+  --kk-brand-ring: rgba(32, 201, 151, 0.28);
+
+  --kk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --kk-shadow-sm: 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+  --kk-shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.6);
+  --kk-shadow-lg: 0 24px 48px -10px rgba(0, 0, 0, 0.78);
+
+  --kk-success-bg: #10382e;
+  --kk-success-text: #63e6be;
+  --kk-success-border: #1d5e4c;
+  --kk-warning-bg: #3b2d12;
+  --kk-warning-text: #ffd43b;
+  --kk-warning-border: #6b5019;
+  --kk-danger-bg: #3b161a;
+  --kk-danger-text: #ff8787;
+  --kk-danger-border: #6b262d;
+  --kk-danger-fill: #c92a2a;
+  --kk-info-bg: #122b44;
+  --kk-info-text: #74c0fc;
+  --kk-info-border: #1e4b75;
 }
 
 body {
-  font-family: var(--tblr-font-sans-serif);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  font-family: var(--kk-font-sans);
+  background-color: var(--kk-bg-canvas);
+  color: var(--kk-text);
+  transition: background-color var(--kk-duration-base) ease, color var(--kk-duration-base) ease;
 }
 
 /* Light mode defaults */
 body.bg-light {
-  background-color: #f8fafc;
-  color: #1e293b;
+  background-color: var(--kk-bg-canvas);
+  color: var(--kk-text);
 }
 
 .brand-emerald {
-  color: #0ca678;
+  color: var(--kk-brand);
 }
 
 .bg-brand-emerald {
-  background-color: #0ca678;
+  background-color: var(--kk-brand);
 }
 
-/* Modern Typography for Brand Logo */
+/* Modern Typography for Brand Logo (Logo tidak diubah) */
 .brand-logo-text {
-  font-family: var(--tblr-font-sans-serif);
+  font-family: var(--kk-font-sans);
   font-weight: 800;
   letter-spacing: -0.04em;
   font-size: 1.55rem;
@@ -39,7 +168,7 @@ body.bg-light {
 
 .brand-logo-text .kas-part {
   color: #0f172a;
-  transition: color 0.2s ease;
+  transition: color var(--kk-duration-base) ease;
 }
 
 .brand-logo-text .kos-part {
@@ -51,144 +180,298 @@ body.bg-light {
   color: #f8fafc !important;
 }
 
-/* Tabler style enhancements for KasKos */
+/* ==============================================================================
+   CORE DESIGN SYSTEM UTILITIES & SURFACE HIERARCHY
+   ============================================================================== */
 .text-teal {
-  color: #0ca678 !important;
+  color: var(--kk-brand-text) !important;
 }
 
 .bg-teal {
-  background-color: #0ca678 !important;
+  background-color: var(--kk-brand-fill) !important;
 }
 
 .btn-teal {
-  background-color: #0ca678;
-  border-color: #0ca678;
+  background-color: var(--kk-brand-fill);
+  border-color: var(--kk-brand-fill);
+  color: #ffffff;
+  border-radius: var(--kk-radius-md);
+}
+
+.btn-teal:hover,
+.btn-teal:focus-visible {
+  background-color: var(--kk-brand-hover);
+  border-color: var(--kk-brand-hover);
   color: #ffffff;
 }
 
-.btn-teal:hover {
-  background-color: #099268;
-  border-color: #099268;
+.btn-outline-teal {
+  color: var(--kk-brand-text);
+  border-color: var(--kk-brand-fill);
+  background-color: transparent;
+  border-radius: var(--kk-radius-md);
+}
+
+.btn-outline-teal:hover,
+.btn-outline-teal:focus-visible {
+  background-color: var(--kk-brand-fill);
+  border-color: var(--kk-brand-fill);
   color: #ffffff;
 }
 
-.card {
-  border-radius: 0.75rem;
+.hover-teal:hover {
+  color: var(--kk-brand-text) !important;
+}
+
+/* Surface Primitives: Memecah keseragaman kartu (flat default vs elevated) */
+.kk-surface {
+  background-color: var(--kk-bg-surface);
+  border: 1px solid var(--kk-border);
+  border-radius: var(--kk-radius-lg);
+  color: var(--kk-text);
+}
+
+.kk-surface-subtle {
+  background-color: var(--kk-bg-subtle);
+  border: 1px solid var(--kk-border);
+  border-radius: var(--kk-radius-lg);
+  color: var(--kk-text);
+}
+
+.kk-surface-elevated {
+  background-color: var(--kk-bg-surface);
+  border: 1px solid var(--kk-border);
+  border-radius: var(--kk-radius-lg);
+  box-shadow: var(--kk-shadow-sm);
+  color: var(--kk-text);
+}
+
+.kk-surface-interactive {
+  background-color: var(--kk-bg-surface);
+  border: 1px solid var(--kk-border);
+  border-radius: var(--kk-radius-lg);
+  color: var(--kk-text);
+  transition: border-color var(--kk-duration-fast) ease, box-shadow var(--kk-duration-fast) ease;
+}
+
+.kk-surface-interactive:hover {
+  border-color: var(--kk-border-strong);
+  box-shadow: var(--kk-shadow-sm);
+}
+
+/* Accessible Rectangular Status Badge (Tanpa kapsul/pill & tanpa dot dekoratif) */
+.kk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--kk-radius-sm);
+  font-size: var(--kk-text-xs);
+  font-weight: 600;
+  line-height: 1.25;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.kk-badge-success {
+  background-color: var(--kk-success-bg);
+  color: var(--kk-success-text);
+  border-color: var(--kk-success-border);
+}
+
+.kk-badge-warning {
+  background-color: var(--kk-warning-bg);
+  color: var(--kk-warning-text);
+  border-color: var(--kk-warning-border);
+}
+
+.kk-badge-danger {
+  background-color: var(--kk-danger-bg);
+  color: var(--kk-danger-text);
+  border-color: var(--kk-danger-border);
+}
+
+.kk-badge-info {
+  background-color: var(--kk-info-bg);
+  color: var(--kk-info-text);
+  border-color: var(--kk-info-border);
+}
+
+.kk-badge-neutral {
+  background-color: var(--kk-bg-subtle);
+  color: var(--kk-text-secondary);
+  border-color: var(--kk-border);
+}
+
+/* Standardized Button Sizing & Touch Target */
+.kk-btn {
+  border-radius: var(--kk-radius-md);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: background-color var(--kk-duration-fast) ease, border-color var(--kk-duration-fast) ease,
+    color var(--kk-duration-fast) ease, transform var(--kk-duration-fast) ease;
+}
+
+.kk-btn-md {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: var(--kk-text-sm);
+}
+
+.kk-btn-lg {
+  min-height: 48px;
+  padding: 0.65rem 1.35rem;
+  font-size: var(--kk-text-base);
+}
+
+/* Navigation Link Style */
+.kk-nav-link {
+  color: var(--kk-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--kk-radius-md);
+  transition: color var(--kk-duration-fast) ease, background-color var(--kk-duration-fast) ease;
+}
+
+.kk-nav-link:hover {
+  color: var(--kk-text);
+  background-color: var(--kk-bg-subtle);
+}
+
+.kk-nav-link.is-active {
+  color: var(--kk-brand-text);
+  background-color: var(--kk-brand-subtle);
+  font-weight: 600;
+}
+
+/* Skip link for keyboard accessibility */
+.kk-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100000;
+  padding: 0.6rem 1rem;
+  background-color: var(--kk-brand-fill);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0 0 var(--kk-radius-md) 0;
+  text-decoration: none;
+}
+
+.kk-skip-link:focus {
+  left: 0;
 }
 
 /* ==============================================================================
-   DASHBOARD CANVAS & CARD ELEVATION (Kontras Jelas Light & Dark Mode)
+   DASHBOARD CANVAS & BACKWARD-COMPATIBLE TABLER SURFACES
    ============================================================================== */
-
-/* Light Mode Canvas & Card */
 .page {
-  background-color: #f1f5f9 !important;
-  color: #1e293b;
+  background-color: var(--kk-bg-canvas) !important;
+  color: var(--kk-text);
 }
 
-/* Tetap pertahankan background landing page putih murni */
 .page.bg-white {
-  background-color: #ffffff !important;
+  background-color: var(--kk-bg-surface) !important;
 }
 
 .navbar {
-  background-color: #ffffff !important;
-  border-bottom: 1px solid #e2e8f0 !important;
+  background-color: var(--kk-bg-surface) !important;
+  border-bottom: 1px solid var(--kk-border) !important;
 }
 
 .card {
-  background-color: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 12px !important;
-  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04) !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-}
-
-.card:hover {
-  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04) !important;
+  background-color: var(--kk-bg-surface) !important;
+  border: 1px solid var(--kk-border) !important;
+  border-radius: var(--kk-radius-lg) !important;
+  box-shadow: var(--kk-shadow-xs);
+  color: var(--kk-text);
+  transition: border-color var(--kk-duration-fast) ease, box-shadow var(--kk-duration-fast) ease;
 }
 
 /* ==============================================================================
-   DARK MODE ENHANCEMENTS (Tabler Compatible)
+   DARK MODE COMPONENT PARITY
    ============================================================================== */
-[data-bs-theme="dark"],
-.theme-dark {
-  --tblr-body-bg: #090e1a;
-  --tblr-body-color: #f8fafc;
-  --tblr-card-bg: #172337;
-  --tblr-card-border-color: rgba(255, 255, 255, 0.12);
-  color-scheme: dark;
-}
-
 [data-bs-theme="dark"] body,
 body.theme-dark {
-  background-color: #090e1a !important;
-  color: #f8fafc;
-}
-
-[data-bs-theme="dark"] .page,
-.theme-dark .page {
-  background-color: #090e1a !important;
+  background-color: var(--kk-bg-canvas) !important;
+  color: var(--kk-text);
 }
 
 [data-bs-theme="dark"] .bg-white,
 .theme-dark .bg-white {
-  background-color: #172337 !important;
-  color: #f8fafc;
+  background-color: var(--kk-bg-surface) !important;
+  color: var(--kk-text);
 }
 
 [data-bs-theme="dark"] .bg-light,
 .theme-dark .bg-light {
-  background-color: #0f172a !important;
-}
-
-[data-bs-theme="dark"] .card,
-.theme-dark .card {
-  background-color: #172337 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: 12px !important;
-  color: #f8fafc !important;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 4px 10px -2px rgba(0, 0, 0, 0.4) !important;
-}
-
-[data-bs-theme="dark"] .card:hover,
-.theme-dark .card:hover {
-  border-color: rgba(12, 166, 120, 0.5) !important;
-  box-shadow: 0 14px 28px -5px rgba(0, 0, 0, 0.7), 0 6px 12px -2px rgba(0, 0, 0, 0.5) !important;
-}
-
-[data-bs-theme="dark"] .navbar,
-.theme-dark .navbar {
-  background-color: #111a2e !important;
-  border-color: #243248 !important;
+  background-color: var(--kk-bg-subtle) !important;
+  color: var(--kk-text) !important;
 }
 
 [data-bs-theme="dark"] .modal-content,
 .theme-dark .modal-content {
-  background-color: #172337 !important;
-  color: #f8fafc !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.8) !important;
+  background-color: var(--kk-bg-surface) !important;
+  color: var(--kk-text) !important;
+  border: 1px solid var(--kk-border-strong) !important;
+  border-radius: var(--kk-radius-xl) !important;
+  box-shadow: var(--kk-shadow-lg) !important;
 }
 
 [data-bs-theme="dark"] .modal-header,
 [data-bs-theme="dark"] .modal-footer,
 .theme-dark .modal-header,
 .theme-dark .modal-footer {
-  background-color: #172337 !important;
-  border-color: #243248 !important;
+  background-color: var(--kk-bg-surface) !important;
+  border-color: var(--kk-border) !important;
 }
 
 [data-bs-theme="dark"] .table,
 .theme-dark .table {
-  color: #f8fafc !important;
-  border-color: #243248 !important;
+  color: var(--kk-text) !important;
+  border-color: var(--kk-border) !important;
 }
 
 [data-bs-theme="dark"] .table > :not(caption) > * > *,
 .theme-dark .table > :not(caption) > * > * {
-  border-bottom-color: #243248 !important;
-  color: #f8fafc;
+  border-bottom-color: var(--kk-border) !important;
+  color: var(--kk-text);
+}
+
+[data-bs-theme="dark"] .bg-teal-lt,
+.theme-dark .bg-teal-lt,
+[data-bs-theme="dark"] .bg-green-lt,
+.theme-dark .bg-green-lt {
+  background-color: var(--kk-success-bg) !important;
+  color: var(--kk-success-text) !important;
+}
+
+[data-bs-theme="dark"] .bg-yellow-lt,
+.theme-dark .bg-yellow-lt,
+[data-bs-theme="dark"] .bg-warning-lt,
+.theme-dark .bg-warning-lt {
+  background-color: var(--kk-warning-bg) !important;
+  color: var(--kk-warning-text) !important;
+}
+
+[data-bs-theme="dark"] .bg-danger-lt,
+.theme-dark .bg-danger-lt,
+[data-bs-theme="dark"] .bg-red-lt,
+.theme-dark .bg-red-lt {
+  background-color: var(--kk-danger-bg) !important;
+  color: var(--kk-danger-text) !important;
+}
+
+[data-bs-theme="dark"] .bg-blue-lt,
+.theme-dark .bg-blue-lt,
+[data-bs-theme="dark"] .bg-azure-lt,
+.theme-dark .bg-azure-lt {
+  background-color: var(--kk-info-bg) !important;
+  color: var(--kk-info-text) !important;
 }
 
 /* ==============================================================================
@@ -208,23 +491,23 @@ textarea:-webkit-autofill {
 
 /* Seamless Unified Input Group (Tidak ada sekat, border vertikal, atau beda background) */
 .input-group-flat {
-  background-color: #ffffff !important;
-  border: 1px solid #dce1e7 !important;
-  border-radius: 8px !important;
+  background-color: var(--kk-bg-surface) !important;
+  border: 1px solid var(--kk-border-strong) !important;
+  border-radius: var(--kk-radius-md) !important;
   overflow: hidden;
-  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: border-color var(--kk-duration-fast) ease-in-out, box-shadow var(--kk-duration-fast) ease-in-out;
 }
 
 .input-group-flat:hover {
-  border-color: #94a3b8 !important;
+  border-color: var(--kk-text-muted) !important;
 }
 
 .input-group-flat:focus-within {
-  border-color: #0ca678 !important;
-  box-shadow: 0 0 0 3px rgba(12, 166, 120, 0.18) !important;
+  border-color: var(--kk-brand-fill) !important;
+  box-shadow: 0 0 0 3px var(--kk-brand-ring) !important;
 }
 
-/* Hilangkan secara total garis batas di antara elemen dalam input-group-flat baik saat normal, hover, maupun focus */
+/* Hilangkan garis batas di antara elemen dalam input-group-flat baik saat normal, hover, maupun focus */
 .input-group-flat > *,
 .input-group-flat > *:hover,
 .input-group-flat > *:focus,
@@ -239,17 +522,13 @@ textarea:-webkit-autofill {
 .input-group-flat button,
 .input-group-flat button:focus {
   border: 0 !important;
-  border-left: 0 !important;
-  border-right: 0 !important;
-  border-top: 0 !important;
-  border-bottom: 0 !important;
   box-shadow: none !important;
   outline: none !important;
   background-color: transparent !important;
 }
 
 .input-group-flat .input-group-text {
-  color: #64748b;
+  color: var(--kk-text-muted);
 }
 
 .input-group-flat button {
@@ -268,77 +547,51 @@ textarea:-webkit-autofill {
 
 .form-control,
 .form-select {
-  border-radius: 8px;
+  border-radius: var(--kk-radius-md);
+  border-color: var(--kk-border-strong);
+  background-color: var(--kk-bg-surface);
+  color: var(--kk-text);
 }
 
 .form-control:focus,
 .form-select:focus {
-  border-color: #0ca678 !important;
-  box-shadow: 0 0 0 3px rgba(12, 166, 120, 0.15) !important;
-}
-
-[data-bs-theme="dark"] .input-group-flat,
-.theme-dark .input-group-flat {
-  background-color: #0f172a !important;
-  border-color: #334155 !important;
-}
-
-[data-bs-theme="dark"] .input-group-flat:hover,
-.theme-dark .input-group-flat:hover {
-  border-color: #475569 !important;
-}
-
-[data-bs-theme="dark"] .input-group-flat:focus-within,
-.theme-dark .input-group-flat:focus-within {
-  border-color: #0ca678 !important;
-  box-shadow: 0 0 0 3px rgba(12, 166, 120, 0.25) !important;
-}
-
-[data-bs-theme="dark"] .input-group-flat .input-group-text,
-.theme-dark .input-group-flat .input-group-text {
-  color: #94a3b8 !important;
-  background-color: transparent !important;
+  border-color: var(--kk-brand-fill) !important;
+  box-shadow: 0 0 0 3px var(--kk-brand-ring) !important;
 }
 
 [data-bs-theme="dark"] input:-webkit-autofill,
-[data-bs-theme="dark"] input:-webkit-autofill:hover, 
-[data-bs-theme="dark"] input:-webkit-autofill:focus, 
+[data-bs-theme="dark"] input:-webkit-autofill:hover,
+[data-bs-theme="dark"] input:-webkit-autofill:focus,
 [data-bs-theme="dark"] input:-webkit-autofill:active,
 .theme-dark input:-webkit-autofill,
-.theme-dark input:-webkit-autofill:hover, 
-.theme-dark input:-webkit-autofill:focus, 
+.theme-dark input:-webkit-autofill:hover,
+.theme-dark input:-webkit-autofill:focus,
 .theme-dark input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
-  -webkit-text-fill-color: #f8fafc !important;
-}
-
-[data-bs-theme="dark"] .bg-light,
-.theme-dark .bg-light {
-  background-color: #1e293b !important;
-  color: #f8fafc !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--kk-bg-subtle) inset !important;
+  -webkit-text-fill-color: var(--kk-text) !important;
 }
 
 [data-bs-theme="dark"] .form-control,
 [data-bs-theme="dark"] .form-select,
 .theme-dark .form-control,
 .theme-dark .form-select {
-  background-color: #0f172a !important;
-  border-color: #334155 !important;
-  color: #f8fafc !important;
+  background-color: var(--kk-bg-canvas) !important;
+  border-color: var(--kk-border-strong) !important;
+  color: var(--kk-text) !important;
 }
 
 [data-bs-theme="dark"] .form-control:focus,
 [data-bs-theme="dark"] .form-select:focus,
 .theme-dark .form-control:focus,
 .theme-dark .form-select:focus {
-  background-color: #0f172a !important;
-  border-color: #0ca678 !important;
-  color: #f8fafc !important;
+  background-color: var(--kk-bg-canvas) !important;
+  border-color: var(--kk-brand) !important;
+  color: var(--kk-text) !important;
 }
 
 [data-bs-theme="dark"] .text-dark,
 .theme-dark .text-dark {
-  color: #f8fafc !important;
+  color: var(--kk-text) !important;
 }
 
 [data-bs-theme="dark"] .border-bottom,
@@ -347,19 +600,19 @@ textarea:-webkit-autofill {
 .theme-dark .border-bottom,
 .theme-dark .border-top,
 .theme-dark .border {
-  border-color: #334155 !important;
+  border-color: var(--kk-border) !important;
 }
 
 [data-bs-theme="dark"] .text-secondary,
 [data-bs-theme="dark"] .text-muted,
 .theme-dark .text-secondary,
 .theme-dark .text-muted {
-  color: #94a3b8 !important;
+  color: var(--kk-text-muted) !important;
 }
 
 [data-bs-theme="dark"] .card-table tr td,
 .theme-dark .card-table tr td {
-  border-color: #334155 !important;
+  border-color: var(--kk-border) !important;
 }
 
 /* Floating Pop-up Toast Animations */
@@ -407,21 +660,24 @@ textarea:-webkit-autofill {
 
 .btn,
 .admin-nav-btn {
-  transition: background-color 180ms ease-out, border-color 180ms ease-out,
-    color 180ms ease-out, transform 150ms ease-out, box-shadow 180ms ease-out;
+  transition: background-color var(--kk-duration-fast) ease-out, border-color var(--kk-duration-fast) ease-out,
+    color var(--kk-duration-fast) ease-out, transform var(--kk-duration-fast) ease-out, box-shadow var(--kk-duration-fast) ease-out;
 }
 
 .btn:active:not(:disabled),
-.admin-nav-btn:active:not(:disabled) {
+.admin-nav-btn:active:not(:disabled),
+.kk-btn:active:not(:disabled) {
   transform: scale(0.98);
 }
 
 .btn:focus-visible,
+.kk-btn:focus-visible,
+.kk-nav-link:focus-visible,
 .form-control:focus-visible,
 .form-select:focus-visible,
 .admin-nav-btn:focus-visible,
 a:focus-visible {
-  outline: 2px solid #0ca678 !important;
+  outline: 2px solid var(--kk-brand-fill) !important;
   outline-offset: 2px;
 }
 
@@ -430,8 +686,8 @@ a:focus-visible {
   position: sticky;
   top: 0;
   z-index: 2;
-  background-color: #f8fafc;
-  font-size: 0.7rem;
+  background-color: var(--kk-bg-subtle);
+  font-size: var(--kk-text-xs);
   letter-spacing: 0.03em;
   text-transform: uppercase;
   padding: 0.55rem 0.6rem !important;
@@ -443,13 +699,6 @@ a:focus-visible {
   vertical-align: middle;
 }
 
-[data-bs-theme="dark"] .admin-table thead th,
-.theme-dark .admin-table thead th {
-  background-color: #111a2e !important;
-  color: #94a3b8 !important;
-  border-bottom-color: #243248 !important;
-}
-
 /* Admin Sidebar Navigation */
 .admin-nav-btn {
   width: auto;
@@ -458,11 +707,11 @@ a:focus-visible {
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  border-radius: 8px;
+  border-radius: var(--kk-radius-md);
   border: 1px solid transparent;
   background-color: transparent;
-  color: #475569;
-  font-size: 0.875rem;
+  color: var(--kk-text-secondary);
+  font-size: var(--kk-text-sm);
   font-weight: 500;
   text-align: left;
   text-decoration: none;
@@ -479,33 +728,15 @@ a:focus-visible {
 }
 
 .admin-nav-btn:hover {
-  background-color: #f1f5f9;
-  color: #0f172a;
+  background-color: var(--kk-bg-subtle);
+  color: var(--kk-text);
 }
 
 .admin-nav-btn.is-active {
-  background-color: rgba(12, 166, 120, 0.12);
-  color: #099268;
-  border-color: rgba(12, 166, 120, 0.25);
+  background-color: var(--kk-brand-subtle);
+  color: var(--kk-brand-subtle-text);
+  border-color: var(--kk-success-border);
   font-weight: 700;
-}
-
-[data-bs-theme="dark"] .admin-nav-btn,
-.theme-dark .admin-nav-btn {
-  color: #cbd5e1;
-}
-
-[data-bs-theme="dark"] .admin-nav-btn:hover,
-.theme-dark .admin-nav-btn:hover {
-  background-color: rgba(255, 255, 255, 0.06);
-  color: #f8fafc;
-}
-
-[data-bs-theme="dark"] .admin-nav-btn.is-active,
-.theme-dark .admin-nav-btn.is-active {
-  background-color: rgba(12, 166, 120, 0.2);
-  color: #63e6be;
-  border-color: rgba(32, 201, 151, 0.35);
 }
 
 /* Skeleton Loader */
@@ -519,25 +750,23 @@ a:focus-visible {
 }
 
 .kaskos-skeleton {
-  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background: linear-gradient(90deg, var(--kk-bg-subtle) 25%, var(--kk-bg-hover) 50%, var(--kk-bg-subtle) 75%);
   background-size: 200% 100%;
   animation: kaskosSkeleton 1.5s infinite linear;
 }
 
-[data-bs-theme="dark"] .kaskos-skeleton,
-.theme-dark .kaskos-skeleton {
-  background: linear-gradient(90deg, #1e293b 25%, #293548 50%, #1e293b 75%);
-  background-size: 200% 100%;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .btn,
+  .kk-btn,
+  .kk-nav-link,
+  .kk-surface-interactive,
   .admin-nav-btn,
   .kaskos-skeleton {
     transition: none !important;
     animation: none !important;
   }
   .btn:active:not(:disabled),
+  .kk-btn:active:not(:disabled),
   .admin-nav-btn:active:not(:disabled) {
     transform: none !important;
   }
