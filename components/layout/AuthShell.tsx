@@ -54,7 +54,7 @@ export default function AuthShell({
       >
         <div className="w-100" style={{ maxWidth }}>
           <div className="text-center mb-4">
-            <BrandLogo href="/" size={48} />
+            <BrandLogo href="/" size={40} />
             <p className="text-secondary small mt-2 mb-0">{tagline}</p>
           </div>
 

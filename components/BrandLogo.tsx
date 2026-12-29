@@ -1,51 +1,40 @@
 import Link from "next/link";
-import Image from "next/image";
 
 interface BrandLogoProps {
   href?: string;
   size?: number;
-  showText?: boolean;
   className?: string;
-  isLightText?: boolean;
 }
 
 export default function BrandLogo({
   href = "/",
-  size = 40,
-  showText = true,
+  size = 32,
   className = "",
-  isLightText = false,
 }: BrandLogoProps) {
+  const logoHeight = `${size}px`;
   const content = (
-    <div className={`d-inline-flex align-items-center gap-2 text-decoration-none ${className}`}>
-      <div
-        className="d-flex align-items-center justify-content-center flex-shrink-0"
-        style={{ width: size, height: size }}
-      >
-        <Image
-          src="/brand/logo.png"
-          alt="KasKos Logo"
-          width={size}
-          height={size}
-          className="object-fit-contain"
-          priority
-          quality={100}
-        />
-      </div>
-
-      {showText && (
-        <span className="brand-logo-text user-select-none">
-          <span className={isLightText ? "text-white" : "kas-part"}>Kas</span>
-          <span className="kos-part">Kos</span>
-        </span>
-      )}
-    </div>
+    <span className={`d-inline-flex align-items-center flex-shrink-0 ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/kaskos-horizontal.svg"
+        alt="KasKos"
+        className="kk-logo-img kk-logo-light"
+        style={{ height: logoHeight, width: "auto" }}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/kaskos-horizontal-mode-gelap.svg"
+        alt="KasKos"
+        className="kk-logo-img kk-logo-dark"
+        style={{ height: logoHeight, width: "auto" }}
+      />
+    </span>
   );
 
   if (!href) return content;
 
   return (
-    <Link href={href} className="text-decoration-none d-inline-flex">
+    <Link href={href} className="text-decoration-none d-inline-flex align-items-center">
       {content}
     </Link>
   );

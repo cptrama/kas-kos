@@ -49,7 +49,7 @@ export default function AppShell({
           <div className="d-flex align-items-center justify-content-between gap-2 py-2" style={{ minHeight: "60px" }}>
             {/* Brand & Area Badge */}
             <div className="d-flex align-items-center gap-2 gap-sm-3 min-w-0">
-              <BrandLogo href={brandHref} size={40} />
+              <BrandLogo href={brandHref} size={32} />
               {currentArea === "admin" && (
                 <StatusBadge
                   tone="success"

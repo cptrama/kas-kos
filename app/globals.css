@@ -155,29 +155,25 @@ body.bg-light {
   background-color: var(--kk-brand);
 }
 
-/* Modern Typography for Brand Logo (Logo tidak diubah) */
-.brand-logo-text {
-  font-family: var(--kk-font-sans);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  font-size: 1.55rem;
-  line-height: 1;
-  display: inline-flex;
-  align-items: baseline;
+/* Theme-aware horizontal Brand Logo */
+.kk-logo-img {
+  display: block;
+  width: auto;
+  max-width: none;
 }
 
-.brand-logo-text .kas-part {
-  color: #0f172a;
-  transition: color var(--kk-duration-base) ease;
+.kk-logo-dark {
+  display: none;
 }
 
-.brand-logo-text .kos-part {
-  color: #0ca678;
+[data-bs-theme="dark"] .kk-logo-light,
+.theme-dark .kk-logo-light {
+  display: none;
 }
 
-[data-bs-theme="dark"] .brand-logo-text .kas-part,
-.theme-dark .brand-logo-text .kas-part {
-  color: #f8fafc !important;
+[data-bs-theme="dark"] .kk-logo-dark,
+.theme-dark .kk-logo-dark {
+  display: block;
 }
 
 /* ==============================================================================

@@ -29,7 +29,7 @@ export default function PublicHeader() {
       <header className="kk-app-header sticky-top">
         <div className="container-xl">
           <div className="d-flex align-items-center justify-content-between gap-2 py-2" style={{ minHeight: "64px" }}>
-            <BrandLogo href="/" size={42} />
+            <BrandLogo href="/" size={32} />
 
             <nav aria-label="Navigasi Halaman Utama" className="d-none d-lg-flex align-items-center gap-1">
               {NAV_ITEMS.map((item) => (

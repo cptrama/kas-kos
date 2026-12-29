@@ -352,7 +352,7 @@ export default function HomePage() {
       <footer className="kk-app-footer py-4">
         <div className="container-xl d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
           <div className="d-flex align-items-center gap-3 flex-wrap justify-content-center">
-            <BrandLogo href="/" size={34} />
+            <BrandLogo href="/" size={32} />
             <span>Pengelolaan kas dan tagihan patungan kamar kos.</span>
           </div>
 
