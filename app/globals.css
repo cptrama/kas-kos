@@ -667,6 +667,34 @@ textarea:-webkit-autofill {
   box-shadow: 0 0 0 3px var(--kk-brand-ring) !important;
 }
 
+.kk-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--kk-text-muted);
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--kk-radius-sm);
+  transition: color var(--kk-duration-fast) ease;
+}
+
+.kk-password-toggle:hover {
+  color: var(--kk-text);
+}
+
+.kk-password-toggle:focus-visible {
+  outline: 2px solid var(--kk-brand-fill);
+  outline-offset: 1px;
+}
+
 [data-bs-theme="dark"] input:-webkit-autofill,
 [data-bs-theme="dark"] input:-webkit-autofill:hover,
 [data-bs-theme="dark"] input:-webkit-autofill:focus,

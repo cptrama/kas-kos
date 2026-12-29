@@ -7,14 +7,7 @@ import { showToast, showLoading } from "@/components/ui/ToastNotification";
 import AuthShell from "@/components/layout/AuthShell";
 import { FormField } from "@/components/ui/FormField";
 import { ActionButton } from "@/components/ui/ActionButton";
-import {
-  IconLock,
-  IconMail,
-  IconUser,
-  IconPhone,
-  IconEye,
-  IconEyeOff,
-} from "@tabler/icons-react";
+import { IconEye, IconEyeOff } from "@tabler/icons-react";
 
 interface RegisterErrors {
   full_name?: string | null;
@@ -133,42 +126,33 @@ export default function RegisterPage() {
           reserveFeedbackSpace
           className="mb-2"
         >
-          <div
-            className={`input-group input-group-flat ${
-              fieldErrors.full_name ? "border-danger" : ""
-            }`}
-          >
-            <span className="input-group-text ps-3">
-              <IconUser size={18} />
-            </span>
-            <input
-              id="register-full-name"
-              type="text"
-              name="full_name"
-              required
-              value={fullName}
-              onChange={(e) => {
-                setFullName(e.target.value);
-                if (fieldErrors.full_name) {
-                  setFieldErrors((prev) => ({
-                    ...prev,
-                    full_name: validateField("full_name", e.target.value),
-                  }));
-                }
-              }}
-              onBlur={(e) =>
+          <input
+            id="register-full-name"
+            type="text"
+            name="full_name"
+            required
+            value={fullName}
+            onChange={(e) => {
+              setFullName(e.target.value);
+              if (fieldErrors.full_name) {
                 setFieldErrors((prev) => ({
                   ...prev,
                   full_name: validateField("full_name", e.target.value),
-                }))
+                }));
               }
-              aria-invalid={Boolean(fieldErrors.full_name)}
-              aria-describedby={fieldErrors.full_name ? "register-full-name-error" : undefined}
-              className="form-control"
-              placeholder="Contoh: Budi Santoso"
-              autoComplete="name"
-            />
-          </div>
+            }}
+            onBlur={(e) =>
+              setFieldErrors((prev) => ({
+                ...prev,
+                full_name: validateField("full_name", e.target.value),
+              }))
+            }
+            aria-invalid={Boolean(fieldErrors.full_name)}
+            aria-describedby={fieldErrors.full_name ? "register-full-name-error" : undefined}
+            className={`form-control ${fieldErrors.full_name ? "border-danger" : ""}`}
+            placeholder="Contoh: Budi Santoso"
+            autoComplete="name"
+          />
         </FormField>
 
         <FormField
@@ -177,21 +161,16 @@ export default function RegisterPage() {
           rightLabel={<span className="text-muted small">Opsional</span>}
           hint="Memudahkan teman sekamar menghubungi Anda terkait tagihan."
         >
-          <div className="input-group input-group-flat">
-            <span className="input-group-text ps-3">
-              <IconPhone size={18} />
-            </span>
-            <input
-              id="register-phone"
-              type="tel"
-              name="phone_number"
-              value={phoneNumber}
-              onChange={(e) => setPhoneNumber(e.target.value)}
-              className="form-control"
-              placeholder="Contoh: 081234567890"
-              autoComplete="tel"
-            />
-          </div>
+          <input
+            id="register-phone"
+            type="tel"
+            name="phone_number"
+            value={phoneNumber}
+            onChange={(e) => setPhoneNumber(e.target.value)}
+            className="form-control"
+            placeholder="Contoh: 081234567890"
+            autoComplete="tel"
+          />
         </FormField>
 
         <FormField
@@ -202,38 +181,33 @@ export default function RegisterPage() {
           reserveFeedbackSpace
           className="mb-2"
         >
-          <div className={`input-group input-group-flat ${fieldErrors.email ? "border-danger" : ""}`}>
-            <span className="input-group-text ps-3">
-              <IconMail size={18} />
-            </span>
-            <input
-              id="register-email"
-              type="email"
-              name="email"
-              required
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (fieldErrors.email) {
-                  setFieldErrors((prev) => ({
-                    ...prev,
-                    email: validateField("email", e.target.value),
-                  }));
-                }
-              }}
-              onBlur={(e) =>
+          <input
+            id="register-email"
+            type="email"
+            name="email"
+            required
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (fieldErrors.email) {
                 setFieldErrors((prev) => ({
                   ...prev,
                   email: validateField("email", e.target.value),
-                }))
+                }));
               }
-              aria-invalid={Boolean(fieldErrors.email)}
-              aria-describedby={fieldErrors.email ? "register-email-error" : undefined}
-              className="form-control"
-              placeholder="nama@email.com"
-              autoComplete="email"
-            />
-          </div>
+            }}
+            onBlur={(e) =>
+              setFieldErrors((prev) => ({
+                ...prev,
+                email: validateField("email", e.target.value),
+              }))
+            }
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? "register-email-error" : undefined}
+            className={`form-control ${fieldErrors.email ? "border-danger" : ""}`}
+            placeholder="nama@email.com"
+            autoComplete="email"
+          />
         </FormField>
 
         <FormField
@@ -245,12 +219,7 @@ export default function RegisterPage() {
           reserveFeedbackSpace
           className="mb-3"
         >
-          <div
-            className={`input-group input-group-flat ${fieldErrors.password ? "border-danger" : ""}`}
-          >
-            <span className="input-group-text ps-3">
-              <IconLock size={18} />
-            </span>
+          <div className="position-relative">
             <input
               id="register-password"
               type={showPassword ? "text" : "password"}
@@ -277,21 +246,19 @@ export default function RegisterPage() {
               aria-describedby={
                 fieldErrors.password ? "register-password-error" : "register-password-hint"
               }
-              className="form-control"
+              className={`form-control pe-5 ${fieldErrors.password ? "border-danger" : ""}`}
               placeholder="Minimal 6 karakter"
               autoComplete="new-password"
             />
-            <span className="input-group-text pe-3">
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="btn btn-link link-secondary p-0 text-muted"
-                aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-                title={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-              >
-                {showPassword ? <IconEyeOff size={18} /> : <IconEye size={18} />}
-              </button>
-            </span>
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="kk-password-toggle"
+              aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+              title={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+            >
+              {showPassword ? <IconEyeOff size={18} /> : <IconEye size={18} />}
+            </button>
           </div>
         </FormField>
 

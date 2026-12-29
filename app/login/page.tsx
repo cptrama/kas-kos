@@ -7,7 +7,7 @@ import { showToast, showLoading } from "@/components/ui/ToastNotification";
 import AuthShell from "@/components/layout/AuthShell";
 import { FormField } from "@/components/ui/FormField";
 import { ActionButton } from "@/components/ui/ActionButton";
-import { IconLock, IconMail, IconEye, IconEyeOff } from "@tabler/icons-react";
+import { IconEye, IconEyeOff } from "@tabler/icons-react";
 
 interface LoginErrors {
   email?: string | null;
@@ -119,38 +119,33 @@ export default function LoginPage() {
           reserveFeedbackSpace
           className="mb-2"
         >
-          <div className={`input-group input-group-flat ${fieldErrors.email ? "border-danger" : ""}`}>
-            <span className="input-group-text ps-3">
-              <IconMail size={18} />
-            </span>
-            <input
-              id="login-email"
-              type="text"
-              name="email"
-              required
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (fieldErrors.email) {
-                  setFieldErrors((prev) => ({
-                    ...prev,
-                    email: validateField("email", e.target.value),
-                  }));
-                }
-              }}
-              onBlur={(e) =>
+          <input
+            id="login-email"
+            type="text"
+            name="email"
+            required
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (fieldErrors.email) {
                 setFieldErrors((prev) => ({
                   ...prev,
                   email: validateField("email", e.target.value),
-                }))
+                }));
               }
-              aria-invalid={Boolean(fieldErrors.email)}
-              aria-describedby={fieldErrors.email ? "login-email-error" : undefined}
-              className="form-control"
-              placeholder="Email atau username"
-              autoComplete="username"
-            />
-          </div>
+            }}
+            onBlur={(e) =>
+              setFieldErrors((prev) => ({
+                ...prev,
+                email: validateField("email", e.target.value),
+              }))
+            }
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? "login-email-error" : undefined}
+            className={`form-control ${fieldErrors.email ? "border-danger" : ""}`}
+            placeholder="Email atau username"
+            autoComplete="username"
+          />
         </FormField>
 
         <FormField
@@ -161,12 +156,7 @@ export default function LoginPage() {
           reserveFeedbackSpace
           className="mb-3"
         >
-          <div
-            className={`input-group input-group-flat ${fieldErrors.password ? "border-danger" : ""}`}
-          >
-            <span className="input-group-text ps-3">
-              <IconLock size={18} />
-            </span>
+          <div className="position-relative">
             <input
               id="login-password"
               type={showPassword ? "text" : "password"}
@@ -190,21 +180,19 @@ export default function LoginPage() {
               }
               aria-invalid={Boolean(fieldErrors.password)}
               aria-describedby={fieldErrors.password ? "login-password-error" : undefined}
-              className="form-control"
+              className={`form-control pe-5 ${fieldErrors.password ? "border-danger" : ""}`}
               placeholder="Kata sandi"
               autoComplete="current-password"
             />
-            <span className="input-group-text pe-3">
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="btn btn-link link-secondary p-0 text-muted"
-                aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-                title={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-              >
-                {showPassword ? <IconEyeOff size={18} /> : <IconEye size={18} />}
-              </button>
-            </span>
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="kk-password-toggle"
+              aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+              title={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+            >
+              {showPassword ? <IconEyeOff size={18} /> : <IconEye size={18} />}
+            </button>
           </div>
         </FormField>
 
